@@ -1,0 +1,89 @@
+{
+  "seed": 2026,
+  "per_shard": {
+    "xfer_0": {
+      "read": 497,
+      "kept": 488,
+      "drop_near_dup_of_test": 8,
+      "drop_test_town": 1
+    },
+    "xfer_1": {
+      "read": 480,
+      "kept": 466,
+      "drop_near_dup_of_test": 2,
+      "drop_exact_duplicate": 12
+    },
+    "xfer_2": {
+      "read": 496,
+      "kept": 496
+    },
+    "xfer_3": {
+      "read": 494,
+      "kept": 491,
+      "drop_test_town": 2,
+      "drop_exact_duplicate": 1
+    },
+    "xfer_4": {
+      "read": 500,
+      "kept": 492,
+      "drop_test_town": 5,
+      "drop_near_dup_of_test": 2,
+      "drop_exact_duplicate": 1
+    },
+    "xfer_5": {
+      "read": 499,
+      "kept": 495,
+      "drop_near_dup_of_test": 4
+    },
+    "xfer_6": {
+      "read": 494,
+      "kept": 476,
+      "drop_near_dup_of_test": 8,
+      "drop_exact_duplicate": 8,
+      "drop_test_town": 2
+    },
+    "xfer_7": {
+      "read": 499,
+      "kept": 495,
+      "drop_near_dup_of_test": 4
+    }
+  },
+  "totals": {
+    "read": 3959,
+    "kept": 3899,
+    "drop_near_dup_of_test": 28,
+    "drop_test_town": 10,
+    "drop_exact_duplicate": 22
+  },
+  "n_train": 3509,
+  "n_dev": 390,
+  "n_teacher_batches": 16,
+  "filters": {
+    "town_terms": 48,
+    "ngram": 5,
+    "jaccard_threshold": 0.8,
+    "order": [
+      "invalid_or_unconvertible",
+      "drop_test_town",
+      "drop_exact_duplicate",
+      "drop_near_dup_of_test"
+    ]
+  },
+  "label_distribution": {
+    "NOT_PICKED_UP_NO_SHOW": 528,
+    "MISSING_NOT_FOUND": 482,
+    "RETURNED_CANCELLED": 591,
+    "PICKED_UP": 760,
+    "DROPPED_OFF": 921
+  },
+  "messages_by_n_events": {
+    "0": 1558,
+    "1": 1738,
+    "2": 377,
+    "3": 147,
+    "4": 46,
+    "5": 33
+  },
+  "no_event_share": 0.3995896383688125,
+  "distinct_normalised_skeletons": 3899
+}
