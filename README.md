@@ -1,0 +1,18 @@
+# text-classifiers-compared
+
+Research comparing traditional text-analysis tools, fine-tuned small transformers, generative LLMs and decision/classifier models (TypeSafe JEV, Microsoft-Decision-1) on **accuracy, speed and cost**. The task is turning unstructured chat text into structured JSON with custom labels.
+
+**Use case:** Singlish parcel/courier driver chat (PO / DO / DP typos, Malay/Hokkien loanwords, some Chinese characters). The event types are `PICKED_UP`, `DROPPED_OFF`, `NOT_PICKED_UP_NO_SHOW`, `MISSING_NOT_FOUND`, `RETURNED_CANCELLED` and none. A message can hold several events, each with a location. Only reports of events that actually happened count; requests or plans do not.
+
+## Contents
+
+- [`reports/Singlish parcel chat classifier review.md`](reports/Singlish%20parcel%20chat%20classifier%20review.md): the literature review. It covers how existing studies were conducted, how close they are to this use case, how they measured accuracy and speed, and whether a custom benchmark is needed.
+- [`research_notes/`](research_notes/): the topic notes behind the review: traditional NLP, small encoders, generative LLMs, JEV / Microsoft-Decision-1, datasets, and synthetic-evaluation methodology.
+
+> **Caveat:** the research was done while arxiv.org, aclanthology.org and several vendor sites were blocked. Many figures come from search excerpts and are marked `(search extract)` / `[unverified]` in the review.
+
+## Status
+
+1. Literature review (done)
+2. Decide on and specify the custom synthetic benchmark (next)
+3. Implement the benchmark, run the systems, analyse the results
