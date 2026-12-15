@@ -6,6 +6,7 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 ## Contents
 
+- [Codex benchmark and replay](comparators/results.md) — GPT-6 Luna, three CPU classifiers and a paired comparison with Sonnet on all 2,000 messages.
 - [Implementation roadmap](docs/implementation.md) — day-one stack, rollout stages, metrics and [proposed decisions](docs/adr/).
 - [`reports/Singlish parcel chat classifier review.md`](reports/Singlish%20parcel%20chat%20classifier%20review.md): the literature review. It covers how existing studies were conducted, how close they are to this use case, how they measured accuracy and speed, and whether a custom benchmark is needed.
 - [`reports/benchmark-results.md`](reports/benchmark-results.md): benchmark results. On 2,000 held-out synthetic messages, Sonnet 5.5 zero-shot gets 0.977 exact match, hand-written rules 0.568 and TF-IDF+LR/CRF 0.382. The classical systems are 1,000× or more faster and cost about nothing to run.

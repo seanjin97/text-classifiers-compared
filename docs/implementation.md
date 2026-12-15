@@ -2,7 +2,7 @@
 
 **Start with one structured extractor and a small human-scored test set.** With labelled data, add a CPU baseline immediately. Spend the first iteration finding where the system confuses requests with reports or swaps locations.
 
-The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20review.md) supports testing these options. In the [2,000-message synthetic comparison](../comparators/results.md), GPT-6 Luna led on exact match (89.55%). Rules led the CPU models (56.75%). Prioritise location extraction and validate on independent driver messages. Some published figures still need verification.
+The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20review.md) supports testing these options. In the [2,000-message synthetic comparison](../comparators/results.md), GPT-6 Luna reached 89.55% exact match and the separate Sonnet run reached 97.65%. Rules led the CPU models (56.75%). Prioritise location extraction and validate on independent driver messages. Some published figures still need verification.
 
 ## Day one
 

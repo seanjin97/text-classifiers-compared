@@ -1,6 +1,6 @@
 # Codex vs CPU classifiers · 2,000 held-out synthetic messages
 
-**Use Luna as the accuracy reference and rules as the CPU reference.** Improve location extraction next. Of Luna's 209 misses, 124 had the correct label counts and wrong locations. Test span boundaries and event attachment separately on new development examples.
+**Use Luna as the Codex reference and rules as the CPU reference.** Improve location extraction next. Of Luna's 209 misses, 124 had the correct label counts and wrong locations. Test span boundaries and event attachment separately on new development examples.
 
 | Model | Exact | Exact on positives | Label F1 | Strict F1 | False-event rate | No-show recall |
 |---|---:|---:|---:|---:|---:|---:|
@@ -24,6 +24,13 @@
 
 - Luna got every member right in 135/166 contrast groups, rules in 51/166. Resampling whole groups gives a 95% interval of +21.4 to +30.6 points for Luna's message-level gain on this slice.
 - The shared scorer groups programmatic templates but resamples Sonnet-written messages individually. It can understate uncertainty when related messages move together.
+
+## Independent Sonnet comparison
+
+- [Sonnet 5.5](../reports/benchmark-results.md) matched 1,953/2,000 messages (97.65%). It won 171 cases and Luna won 9. The paired advantage was 8.10 points (95% interval 5.91–10.26).
+- On 302 multi-event messages, Sonnet got 288 right and Luna got 245. Test repeated events and location attachment first.
+- Sonnet reached 99.6% on programmatic, 94.8% on natural and 96.6% on hard inputs. The latter two sets share its model family. Different agent instructions, batch sizes and tool access also limit attribution.
+- Reproduce after the full replay with `python comparators/compare.py /tmp/new-run/test.jsonl /tmp/new-run/luna.jsonl results/predictions/sonnet55_zeroshot.jsonl`.
 
 ## Speed and cost
 
