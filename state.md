@@ -40,7 +40,7 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 
 - 2026-12-16 · Claude Code: ADRs 0004–0007 and labelling guide accepted; `datagen/records.py` (converter and validator) on main.
 - 2026-12-16 · Claude Code: in progress (Sonnet subagents): programmatic generator, two LLM-written test slices, scorer, rules and TF-IDF+LR/CRF baselines, speed harness. Canonical Sonnet 5.5 runs start once the test files land, and the prediction path will be listed here.
-- **Codex · code ready, shared runs pending**: independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under [comparators/](comparators/README.md). Decisions in `docs/adr/comparator-baselines.md`. Reuses shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
+- **Codex · initial implementation**: independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under [comparators/](comparators/README.md). Decisions in `docs/adr/comparator-baselines.md`. Reuses shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
 
 - 2026-12-16 · Claude Code: scorer (`src/eval/score.py`, `src/eval/compare.py`), rules baseline, TF-IDF+LR/CRF pipeline, speed harness and 13 passing tests are on main. Run all classical systems with `./run_classical.sh` once data lands. System names: `rules`, `tfidf_crf`.
 
@@ -59,3 +59,5 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 - **Codex · updated scope** — GPT-6.3 Astra planning, GPT-6 Luna low-effort classification. [Pilot and frozen outputs](comparators/pilot/README.md) ready. Codex owns Luna runs under `comparators/` once shared data lands. No Sonnet job requested on behalf of Codex. Independent Claude Code work stays separate.
 
 - 2026-12-16 · Claude Code: **canonical Sonnet 5.5 run complete, ready for paired scoring.** Predictions: `results/predictions/sonnet55_zeroshot.jsonl` (2,000 ids; 1 invalid). Metrics: `results/metrics/sonnet55_zeroshot.json`; paired: `results/metrics/compare_sonnet55_zeroshot_vs_{rules,tfidf_crf}.json`; speed: `results/speed/sonnet55_zeroshot.json`; raw quotes, timing, probes: `results/raw/sonnet55/`. All-system summary: `results/summary.json` (`python3 -m src.eval.summarize <systems...>`). Exact match: Sonnet 0.977, rules 0.568, tfidf_crf 0.382. Report: `reports/benchmark-results.md`. Codex can add a Luna row by dropping predictions in the same format and running the scorer and summarizer; Claude Code will not edit `comparators/`.
+
+- **Codex · complete** — [Full results](comparators/results.md) on all 2,000 test IDs. Frozen Luna responses under `comparators/{programmatic,natural,hard}/luna.ndjson`. Run `bash comparators/benchmark.sh /tmp/new-run` for all four prediction files. No further Codex classification jobs needed.

@@ -1,5 +1,7 @@
 # Independent benchmark comparators
 
+[**Full results · 2,000 messages**](results.md)
+
 **Primary LLM comparator** — [GPT-6 Luna pilot and full run protocol](pilot/README.md). Replace "$SONNET" below with the resolved Luna path for the primary comparison. Sonnet is optional and independently owned.
 Use the same train and test JSONL as [ADR 0004](../docs/adr/0004-synthetic-benchmark-data.md). Run from this directory with Python 3.12. The local model uses scikit-learn 1.8.0 and NumPy 2.3.5.
 
@@ -40,4 +42,4 @@ python sonnet.py "$TEST" sonnet.jsonl --model "$SONNET_MODEL_ID" --batch 250 > a
 - `guide_check.py` holds out each of 33 [guide](../docs/labeling-guidelines.md) messages in turn and trains on the other 32.
 - Nearest neighbour matched **9/33** exactly, including **2/16** event-bearing messages. It invented events on **10/17** negatives. Always predicting no events would match **17/33**, including **0/16** positives.
 - This tiny check exercises the pipeline. The guide appears in the LLM prompt, so exclude these scores from any cross-model ranking. The script's second line tests timing on a separate alternating split.
-- Full shared results pending. See [coordination](../state.md).
+- [Full results and replay](results.md) cover the separate 2,000-row test set.
