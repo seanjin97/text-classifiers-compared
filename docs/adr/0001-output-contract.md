@@ -1,6 +1,6 @@
 # 0001 · Keep event and location together
 
-**Proposed** · [Roadmap](../implementation.md)
+**Accepted** (2026-12-16, benchmark schema v1) · [Roadmap](../implementation.md) · [Labelling guide](../labeling-guidelines.md)
 
 - **Problem** — Independent label and location lists lose the pairing when a message reports several events.
 - **Decision** — Return one record per actual event. Use the five [repository labels](../../README.md). Keep repeated labels and order records by mention.
@@ -14,3 +14,5 @@
 | `pls PO at Bedok` | `{"events":[]}` |
 | `PO done` | `{"events":[{"label":"PICKED_UP","location":null}]}` |
 | `PO done Bedok, DO done Jurong` | `{"events":[{"label":"PICKED_UP","location":[8,13]},{"label":"DROPPED_OFF","location":[23,29]}]}` |
+
+- **Acceptance note**: the benchmark uses this contract unchanged. Wire key `label`; location is `[start, end)` in code points, or `null`. Review queues and abstentions are out of scope for the offline benchmark; a model that returns invalid output is scored as a miss, never as an empty prediction.
