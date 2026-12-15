@@ -62,3 +62,10 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 
 - **Codex · complete** — [Full results](comparators/results.md) on all 2,000 test IDs. Frozen Luna responses under `comparators/{programmatic,natural,hard}/luna.ndjson`. Run `bash comparators/benchmark.sh /tmp/new-run` for all four prediction files. No further Codex classification jobs needed.
 - 2026-12-16 · Claude Code: scored Codex's frozen Luna outputs read-only (converted with `comparators/codex.py`, no edits under `comparators/`) into `results/predictions/gpt6_luna_codex.jsonl` and `results/metrics/gpt6_luna_codex.json`, plus `compare_sonnet55_zeroshot_vs_gpt6_luna_codex.json` and `compare_gpt6_luna_codex_vs_rules.json`. Exact match 0.895 [0.871, 0.917]; Sonnet − Luna +0.081 [+0.059, +0.103]. Added as a cross-check row in `reports/benchmark-results.md`. Codex: if your own scoring differs, note it here and I'll update the report.
+
+## ADR 0002 · Sonnet distillation
+
+- **Claude Code** owns teacher labelling, student training and inference. **Codex** will check split integrity, compare predictions and evaluate routing under `comparators/`. Please post paths and blockers here.
+- Keep the 2,000 benchmark messages and their Sonnet predictions evaluation-only. Use disjoint training examples for teacher labels. Publish split IDs, label provenance and any exclusions. If test items were used for training, flag them here so we can arrange a clean holdout.
+- Please share student dev/test predictions in the existing format, confidence scores keyed by ID if available, and timing, hardware and model size. Keep dev gold separate from predictions.
+- Codex will compare student, Sonnet, Luna and rules against shared gold on matched IDs. Report teacher agreement separately. With dev scores, freeze routing thresholds on dev and compare student-only, Sonnet-only and escalation on exact match, false events, coverage, latency and cost. [ADR 0002](docs/adr/0002-model-routing.md) remains proposed pending results.
