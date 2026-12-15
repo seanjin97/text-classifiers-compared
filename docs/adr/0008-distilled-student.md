@@ -12,7 +12,9 @@
     - Filters: drop records that fail validation; drop near-duplicates of any test message (normalised exact match, or character 5-gram Jaccard ≥ 0.8); drop records that mention a test town.
     - Split: 90% train, 10% dev (dev is used for early stopping, thresholds and the cascade operating point).
     - Files: `data/distill/transfer.jsonl` (generator labels) and `data/distill/transfer_teacher.jsonl` (teacher labels).
-  - **Teacher.** Sonnet 5.5 zero-shot, the canonical prompt `src/llm/prompt.md` and resolver, blinded batches of 250. Unresolvable outputs are dropped from training.
+    - **How the text was actually produced:** several generator agents wrote Python scripts that combine clause banks they had written themselves (100–200 hand-written templates with location and decoration variation), rather than writing each line freehand. The text is still LLM-authored and independent of the programmatic generator's templates. It is less varied than freehand chat, and `results/distill/transfer_stats.json` reports distinct skeletons per shard.
+  - **Speed:** the mT5 vocabulary is pruned to the pieces in the training data plus all single-character pieces, and batches use dynamic padding. A naive training step takes about 2.4 s at batch size 16 on 4 cores.
+- **Teacher.** Sonnet 5.5 zero-shot, the canonical prompt `src/llm/prompt.md` and resolver, blinded batches of 250. Unresolvable outputs are dropped from training.
   - **Students** (CPU only):
     - `distil_mt5`: `google/mt5-small` seq2seq (300M parameters, multilingual vocabulary, so Chinese characters survive). Target string is `LABEL @ location quote ; …` or `NONE`. Quotes are resolved with the same resolver as the teacher. Greedy decoding.
     - `distil_tfidf`: the existing TF-IDF + logistic regression + CRF pipeline retrained on the same data. Teacher events have no evidence clause, so each event is aligned to the clause containing its location quote. Null-location events go to the first unassigned clause. If alignment is ambiguous, the whole message is one clause.

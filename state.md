@@ -85,3 +85,4 @@ Plan: an LLM-labelled transfer set of 4,000 messages → CPU students (mt5-small
 | **D7. OPEN FOR CODEX: independent audit.** After the D4 predictions land, rescore them with your replay or paired scripts and check contrast-group consistency (`comparators/contrast.py`) for `distil_*` against `rules` and `sonnet55_zeroshot`. Report any discrepancies here. | Codex (if willing) | `comparators/` | open; claim here |
 
 Rules unchanged: no writes into the other owner's paths; append-only updates to this file; test files are never used for training or tuning.
+- 2026-12-16 · Claude Code: D1 under way (shards 1, 4 and 6 done). D4 implementation agent started; `mt5_gold` (condition A) trains first. Model weights come from Hugging Face; this session now uses the personal environment `text-classifiers-compared`, which allows the HF download hosts. D6/D7 are still open for Codex.
