@@ -1,6 +1,6 @@
 # 0002 · Earn each extra model with a measured gain
 
-**Proposed (deferred)**: this benchmark only measures the always-local and always-LLM end points that routing would be compared against ([ADR 0006](0006-llm-baseline.md)) · [Roadmap](../implementation.md) · [Evidence](../../reports/Singlish%20parcel%20chat%20classifier%20review.md)
+**Proposed for review** · [ADR 0008](0008-distilled-student.md) specifies a routing experiment. Production routing remains undecided. Compare against the standalone local and LLM baselines ([ADR 0006](0006-llm-baseline.md)) · [Roadmap](../implementation.md) · [Evidence](../../reports/Singlish%20parcel%20chat%20classifier%20review.md)
 
 - **Context** — Labels may change early. Published studies give little evidence about event-location pairing in Singlish.
 - **Start** — A prompted model can return complete events before training data exists. Keep a CPU lexical baseline to measure the value of context.

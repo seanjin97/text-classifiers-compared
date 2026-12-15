@@ -6,6 +6,8 @@ The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20revie
 
 ## Day one
 
+- **CPU reference** — Start with rules for known acronyms and request cues. On [label sets alone](../comparators/qwen/README.md), rules reached 78.85% exact match and frozen Qwen2.5-0.5B with a logistic layer reached 46.10%. Keep span extraction in the separate end-to-end score.
+
 - **Python + uv** — Pin dependencies. Use JSONL for examples and predictions. Record message ID, split, source family and schema version.
 - **Pydantic + pytest** — Validate the [event contract and examples](adr/0001-output-contract.md). Preserve original text for spans. Normalise a separate copy for matching.
 - **One fast instruction model** — Use an approved structured-output API or a local model for sensitive chat. Pin the model and prompt. Ask for verbatim location quotes, resolve unique matches to offsets and flag ambiguous matches for review.
@@ -20,6 +22,12 @@ The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20revie
 | 2 · First labels | Train the CPU baseline. Link known places within each clause. Flag ambiguous pairs. Try SetFit if labels are scarce. | Error counts show which failures dominate. Fix annotation disagreements before adding models. |
 | 3 · Stable taxonomy | Compare XLM-R base via Hugging Face Transformers with the CPU baseline at 8, 32, 128 and 256 positives per label where available. Test GLiNER for missing spans. | A candidate improves the target metric at acceptable cost. If spans are correct but paired wrongly, test an event-to-span linker. |
 | 4 · Shadow traffic | Replay the same messages through local-only, LLM-only and [routed](adr/0002-model-routing.md) systems. Keep operational writes disabled. | Choose the lowest-cost system that clears the release checks below. Keep a single model if routing adds no value. |
+
+## Distillation checkpoint
+
+- [ADR 0008](adr/0008-distilled-student.md) tests whether varied Sonnet-labelled examples improve the student. Compare gold-only and augmented students on shared gold. Report teacher agreement separately.
+- [Split audit](../comparators/distill/README.md) — Keep all 2,000 test rows for comparability and check the 1,992 without flagged training matches. Set the 20% routing target on transfer dev only. Freeze the cutoff and report actual held-out escalation.
+- Compare student-only, routed and teacher-only exact match, strict F1, false events and paired intervals by source. Include student cost on every message plus fallback cost on escalations. Measure end-to-end tail latency before promotion.
 
 ## Target architecture to test
 

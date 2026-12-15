@@ -1,0 +1,51 @@
+{
+  "train": 3509,
+  "dev": 390,
+  "batches": 16,
+  "test_towns": 0,
+  "transfer_vs_test": {
+    "exact": 0,
+    "near_only": 0
+  },
+  "dev_vs_transfer_train": {
+    "exact": 0,
+    "near_only": 14
+  },
+  "dev_vs_base_train": {
+    "exact": 1,
+    "near_only": 2
+  },
+  "test_vs_base_train": {
+    "exact": 6,
+    "near_only": 2
+  },
+  "dev_review_ids": [
+    "xfer-0-0015",
+    "xfer-1-0029",
+    "xfer-1-0039",
+    "xfer-1-0054",
+    "xfer-1-0073",
+    "xfer-1-0188",
+    "xfer-1-0200",
+    "xfer-1-0220",
+    "xfer-1-0239",
+    "xfer-1-0335",
+    "xfer-1-0339",
+    "xfer-1-0388",
+    "xfer-1-0412",
+    "xfer-4-0430",
+    "xfer-5-0416",
+    "xfer-5-0495",
+    "xfer-6-0345"
+  ],
+  "test_review_ids": [
+    "prog-test-00503",
+    "test-llmh-0014",
+    "test-llmh-0189",
+    "test-llmn-0034",
+    "test-llmn-0043",
+    "test-llmn-0044",
+    "test-llmn-0254",
+    "test-llmn-0255"
+  ]
+}
