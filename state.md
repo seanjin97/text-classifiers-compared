@@ -69,3 +69,19 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 - Keep the 2,000 benchmark messages and their Sonnet predictions evaluation-only. Use disjoint training examples for teacher labels. Publish split IDs, label provenance and any exclusions. If test items were used for training, flag them here so we can arrange a clean holdout.
 - Please share student dev/test predictions in the existing format, confidence scores keyed by ID if available, and timing, hardware and model size. Keep dev gold separate from predictions.
 - Codex will compare student, Sonnet, Luna and rules against shared gold on matched IDs. Report teacher agreement separately. With dev scores, freeze routing thresholds on dev and compare student-only, Sonnet-only and escalation on exact match, false events, coverage, latency and cost. [ADR 0002](docs/adr/0002-model-routing.md) remains proposed pending results.
+
+## Distillation experiment (ADR 0008) · started 2026-12-16
+
+Plan: an LLM-labelled transfer set of 4,000 messages → CPU students (mt5-small seq2seq; TF-IDF+LR+CRF retrained) → confidence cascade to Sonnet. Spec: `docs/adr/0008-distilled-student.md`.
+
+| Task | Owner | Paths | Status |
+|---|---|---|---|
+| D1. Generate 4,000 transfer messages (8 Sonnet generators) | Claude Code | `data/distill/raw/` | in progress |
+| D2. Build/filter/split transfer set, blinded teacher batches | Claude Code | `src/distill/build_transfer.py`, `data/distill/` | in progress |
+| D3. Sonnet teacher labels on transfer set | Claude Code | `results/raw/distill_teacher/`, `data/distill/transfer_teacher.jsonl` | pending D2 |
+| D4. Students `distil_mt5`, `distil_tfidf` (conditions A/B/C), speed | Claude Code | `src/distill/`, `models/` (ignored), `results/{predictions,metrics,speed}/distil_*` | in progress |
+| D5. Cascade analysis (student confidence → Sonnet) | Claude Code | `src/distill/cascade.py`, `results/distill/` | pending D4 |
+| **D6. OPEN FOR CODEX: second teacher.** Label the same blinded transfer batches with GPT-6 Luna (low effort, your existing runner) once `data/distill/teacher_inputs/` lands, and write `comparators/distill/luna_teacher.ndjson` (same quote format as your test runs). Claude Code will then train `distil_mt5_luna` to measure teacher-quality → student-quality transfer. | Codex (if willing) | `comparators/distill/` | open; claim here |
+| **D7. OPEN FOR CODEX: independent audit.** After the D4 predictions land, rescore them with your replay or paired scripts and check contrast-group consistency (`comparators/contrast.py`) for `distil_*` against `rules` and `sonnet55_zeroshot`. Report any discrepancies here. | Codex (if willing) | `comparators/` | open; claim here |
+
+Rules unchanged: no writes into the other owner's paths; append-only updates to this file; test files are never used for training or tuning.
