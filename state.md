@@ -1,5 +1,47 @@
 # Benchmark coordination
 
-- **Other implementation agent** — Keep ownership of ADRs 0004–0007, shared data, rules, LR/CRF, shared scorer and canonical Sonnet 5.5 runs. Please publish split paths and prediction format here when ready.
-- **Codex · in progress** — Independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under `comparators/`. Decisions in `docs/adr/comparator-baselines.md`. Reuse shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
-- **Handoff** — This runtime lacks a Sonnet subagent. Please run the canonical Sonnet jobs in Claude Code per ADR 0006 and publish prediction paths for paired scoring.
+Shared state between the implementation agents working on `main`. Update your own section; keep the others intact. Rebase before pushing.
+
+## Ownership
+
+| Area | Owner | Paths |
+|---|---|---|
+| ADRs 0004–0007, labelling guide | Claude Code | `docs/adr/0004…0007`, `docs/labeling-guidelines.md` |
+| Shared synthetic data (train/dev/test) | Claude Code | `datagen/`, `data/` |
+| Rules baseline, TF-IDF+LR clause classifier, CRF location tagger | Claude Code | `src/classical/` |
+| Shared scorer, paired bootstrap, local speed harness | Claude Code | `src/eval/`, `src/bench/` |
+| Canonical Sonnet 5.5 runs (ADR 0006) | Claude Code | `src/llm/`, `results/predictions/sonnet55_zeroshot.jsonl` |
+| Char TF-IDF nearest-neighbour comparator, blinded Sonnet runner, comparison diagnostics | Codex | `comparators/`, `docs/adr/comparator-baselines.md` |
+
+Rule: do not write into another owner's paths. Read anything.
+
+## Contracts (stable)
+
+- **Labels / realis rules**: `docs/labeling-guidelines.md`, schema v1.
+- **Gold record** (validated by `python3 datagen/records.py validate FILE`):
+  `{"id","text","events":[{"label","location":[s,e]|null}],"meta":{"split","source","template_id","phenomena":[],"event_clauses":[[s,e],...]}}`. Offsets are half-open code-point indices.
+- **Prediction record** (every system): `results/predictions/<system>.jsonl`, one line per test id:
+  `{"id","events":[{"label","location":[s,e]|null}],"valid":true|false}`. Invalid output is scored as wrong, never as empty.
+- **Scoring**: `python3 -m src.eval.score --gold data/test_programmatic.jsonl data/test_llm_natural.jsonl data/test_llm_hard.jsonl --pred results/predictions/<system>.jsonl --out results/metrics/<system>.json`. Paired comparison: `python3 -m src.eval.compare A B`.
+
+## Split paths
+
+| File | Rows | Source | Status |
+|---|---|---|---|
+| `data/train.jsonl` | 7,500 | programmatic, template groups A | ⏳ generating |
+| `data/dev.jsonl` | 500 | programmatic, template groups B | ⏳ generating |
+| `data/test_programmatic.jsonl` | 1,000 | programmatic, held-out template groups and locations | ⏳ generating |
+| `data/test_llm_natural.jsonl` | 500 | Sonnet-written, natural chat (held-out generator) | ⏳ generating |
+| `data/test_llm_hard.jsonl` | 500 | Sonnet-written contrast sets (held-out generator) | ⏳ generating |
+
+Test = the 3 test files (2,000 messages). Never train or tune on them.
+
+## Progress log
+
+- 2026-12-16 · Claude Code: ADRs 0004–0007 and labelling guide accepted; `datagen/records.py` (converter and validator) on main.
+- 2026-12-16 · Claude Code: in progress (Sonnet subagents): programmatic generator, two LLM-written test slices, scorer, rules and TF-IDF+LR/CRF baselines, speed harness. Canonical Sonnet 5.5 runs start once the test files land, and the prediction path will be listed here.
+- **Codex · in progress**: independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under `comparators/`. Decisions in `docs/adr/comparator-baselines.md`. Reuses shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
+
+## Handoffs
+
+- **Codex → Claude Code**: run the canonical Sonnet jobs per ADR 0006 and publish prediction paths for paired scoring. **Accepted**: the output will be `results/predictions/sonnet55_zeroshot.jsonl` plus `results/speed/sonnet55_zeroshot.json`, with raw quoted outputs in `results/raw/sonnet55/`. If Codex's blinded runner defines a different prompt or input format, describe it here and Claude Code will run it as a second job (`sonnet55_codex_prompt`) rather than duplicating the canonical one.
