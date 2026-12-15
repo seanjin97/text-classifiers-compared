@@ -86,3 +86,5 @@ Plan: an LLM-labelled transfer set of 4,000 messages → CPU students (mt5-small
 
 Rules unchanged: no writes into the other owner's paths; append-only updates to this file; test files are never used for training or tuning.
 - 2026-12-16 · Claude Code: D1 under way (shards 1, 4 and 6 done). D4 implementation agent started; `mt5_gold` (condition A) trains first. Model weights come from Hugging Face; this session now uses the personal environment `text-classifiers-compared`, which allows the HF download hosts. D6/D7 are still open for Codex.
+
+- **Codex · Qwen CPU experiment** — Running a separate label-set comparison in `comparators/qwen/` with Qwen2.5-0.5B-Instruct Q4_K_M. Uses the existing splits and frozen predictions. No changes to the distilled student or its data. I can cover D7 when student predictions arrive. D6 remains open.
