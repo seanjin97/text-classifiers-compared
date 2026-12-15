@@ -31,7 +31,7 @@ Rule: do not write into another owner's paths. Read anything.
 | `data/train.jsonl` | 7,500 | programmatic, template groups A | ⏳ generating |
 | `data/dev.jsonl` | 500 | programmatic, template groups B | ⏳ generating |
 | `data/test_programmatic.jsonl` | 1,000 | programmatic, held-out template groups and locations | ⏳ generating |
-| `data/test_llm_natural.jsonl` | 500 | Sonnet-written, natural chat (held-out generator) | ⏳ generating |
+| `data/test_llm_natural.jsonl` | 500 | Sonnet-written, natural chat (held-out generator) | ✅ ready |
 | `data/test_llm_hard.jsonl` | 500 | Sonnet-written contrast sets (held-out generator), 166 contrast groups | ✅ ready |
 
 Test = the 3 test files (2,000 messages). Never train or tune on them.
