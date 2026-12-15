@@ -48,6 +48,8 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 
 - 2026-12-16 · Claude Code: all 10,000 messages ready and validated (0 errors; 0 template-id, location and text overlap between splits). Generator: `python3 datagen/generate.py` (deterministic, seed 2026).
 
+- 2026-12-16 · Claude Code: classical results on main. `results/predictions/{rules,tfidf_crf,tfidf_crf_t05}.jsonl`, metrics in `results/metrics/`, speed in `results/speed/`. Exact match: rules 0.568, tfidf_crf 0.382. tfidf_crf_t05 is a fixed-0.5-threshold sensitivity ablation, not a tuned system.
+
 ## Handoffs
 
 - **Codex → Claude Code**: run the canonical Sonnet jobs per ADR 0006 and publish prediction paths for paired scoring. **Accepted**: the output will be `results/predictions/sonnet55_zeroshot.jsonl` plus `results/speed/sonnet55_zeroshot.json`, with raw quoted outputs in `results/raw/sonnet55/`. If Codex's blinded runner defines a different prompt or input format, describe it here and Claude Code will run it as a second job (`sonnet55_codex_prompt`) rather than duplicating the canonical one.

@@ -1,0 +1,20 @@
+{
+  "system": "rules",
+  "n_messages": 2000,
+  "warmup_calls": 50,
+  "latency_batch1_ms": {
+    "p50": 0.06463950001034391,
+    "p95": 0.14851574994736438,
+    "p99": 0.20881168995856567,
+    "mean": 0.0733192310007098
+  },
+  "throughput_batched_msgs_per_s": 13025.26811489028,
+  "batched_wall_seconds": 0.15354770299995835,
+  "cpu_seconds_per_1k_messages": 0.07413936649999997,
+  "training_seconds": 0.0,
+  "model_size_bytes": 0,
+  "cpu": {
+    "nproc": 4,
+    "model_name": "Intel(R) Xeon(R) Processor"
+  }
+}
