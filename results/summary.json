@@ -279,6 +279,113 @@
       "MISSING_NOT_FOUND": 1.0,
       "RETURNED_CANCELLED": 0.9971988795518207
     },
+    "speed": {
+      "system": "sonnet55_zeroshot",
+      "harness": "Claude Code subagents (model: sonnet), not direct API; timings are in-agent wall clock",
+      "batched": {
+        "batch_size": 250,
+        "n_batches": 8,
+        "parallel_per_wave": 4,
+        "per_message_s": {
+          "min": 0.2,
+          "median": 0.299,
+          "max": 0.329
+        },
+        "total_agent_seconds": 569.2,
+        "waves": {
+          "llm": {
+            "wall_s": 77.8,
+            "n": 1000,
+            "msgs_per_s": 12.85
+          },
+          "prog": {
+            "wall_s": 82.4,
+            "n": 1000,
+            "msgs_per_s": 12.13
+          }
+        }
+      },
+      "single_message_probes": {
+        "n": 5,
+        "in_agent_s": {
+          "median": 2.59,
+          "min": 2.26,
+          "max": 2.86
+        },
+        "harness_reported_agent_duration_s": "about 5.8-6.6",
+        "correct": "5/5"
+      },
+      "tokens": {
+        "observed_subagent_tokens_per_message_batched": 340
+      },
+      "pricing_usd_per_mtok": {
+        "input": 2.0,
+        "output": 10.0,
+        "cache_read": 0.1
+      },
+      "training_seconds": 0,
+      "model_size_bytes": null
+    }
+  },
+  "gpt6_luna_codex": {
+    "exact_match": 0.8955,
+    "exact_ci": [
+      0.871,
+      0.917
+    ],
+    "strict_f1": 0.8897908211052139,
+    "strict_ci": [
+      0.863,
+      0.913
+    ],
+    "lenient_f1": 0.915391820168592,
+    "label_only_f1": 0.973462379019669,
+    "macro_f1_label_only": 0.9704575372832955,
+    "span_f1": 0.9124389327320556,
+    "false_event_rate": 0.020860495436766623,
+    "no_show_recall": 0.8722466960352423,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.926,
+      "llm_natural": 0.862,
+      "programmatic": 0.897
+    },
+    "by_phenomenon": {
+      "acronym": 0.9001148105625718,
+      "chinese": 0.8481012658227848,
+      "chitchat": 0.9831223628691983,
+      "conditional_decoy": 0.9906542056074766,
+      "failed_delivery_decoy": 0.9541284403669725,
+      "habitual_decoy": 0.9166666666666666,
+      "malay_hokkien": 0.8626373626373627,
+      "mixed_realis": 0.8449197860962567,
+      "multi_event": 0.8112582781456954,
+      "negation_decoy": 0.95,
+      "no_location": 0.6254295532646048,
+      "plan_decoy": 0.986013986013986,
+      "question_decoy": 0.8775510204081632,
+      "relayed_report": 0.8715083798882681,
+      "repeated_label": 0.8450704225352113,
+      "request_decoy": 0.9716312056737588,
+      "typo": 0.8547008547008547
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.015503875968992248,
+      "plan_decoy": 0.008,
+      "question_decoy": 0.07692307692307693,
+      "conditional_decoy": 0.0,
+      "negation_decoy": 0.01694915254237288,
+      "failed_delivery_decoy": 0.0425531914893617,
+      "habitual_decoy": 0.034482758620689655,
+      "chitchat": 0.0
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.9934469200524246,
+      "DROPPED_OFF": 0.9828009828009829,
+      "NOT_PICKED_UP_NO_SHOW": 0.9317647058823529,
+      "MISSING_NOT_FOUND": 0.9848156182212581,
+      "RETURNED_CANCELLED": 0.9594594594594594
+    },
     "speed": {}
   }
 }

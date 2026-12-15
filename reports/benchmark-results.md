@@ -51,6 +51,9 @@ Status: first full run, 2026-12-16. All numbers below can be reproduced from fil
 | tfidf_crf | 0.382 [0.335, 0.434] | 0.451 | 0.484 | 0.633 | 0.614 | 0.511 | 0.912 | 0 |
 | tfidf_crf_t05 | 0.395 [0.339, 0.454] | 0.456 | 0.488 | 0.632 | 0.604 | 0.480 | 0.969 | 0 |
 | **sonnet55_zeroshot** | **0.977 [0.968, 0.983]** | **0.973** | **0.984** | **0.997** | **0.976** | **0.003** | **0.996** | 0.001 |
+| gpt6_luna_codex † | 0.895 [0.871, 0.917] | 0.890 | 0.915 | 0.973 | 0.912 | 0.021 | 0.872 | 0 |
+
+† Independent cross-check by the parallel Codex agent: GPT-6 Luna, low effort, its own blinded zero-shot runner (`comparators/`). The predictions were converted with Codex's own `comparators/codex.py` and scored with the shared scorer (`results/predictions/gpt6_luna_codex.jsonl`). Claude Code did not run or change it.
 
 **Paired differences** in exact match (clustered bootstrap, `results/metrics/compare_*.json`):
 
@@ -59,6 +62,8 @@ Status: first full run, 2026-12-16. All numbers below can be reproduced from fil
 | Sonnet − rules | +0.409 [+0.339, +0.476] |
 | Sonnet − tfidf_crf | +0.595 [+0.541, +0.641] |
 | tfidf_crf − rules | −0.186 [−0.243, −0.134] |
+| Luna − rules | +0.328 [+0.262, +0.395] |
+| Sonnet − Luna | +0.081 [+0.059, +0.103] |
 
 None of the CIs include zero.
 
@@ -69,8 +74,9 @@ None of the CIs include zero.
 | rules | 0.517 | 0.570 | 0.666 |
 | tfidf_crf | 0.323 | 0.448 | 0.432 |
 | sonnet55_zeroshot | 0.996 | 0.948 | 0.966 |
+| gpt6_luna_codex | 0.897 | 0.862 | 0.926 |
 
-Sonnet scores highest on the programmatic slice (0.996). That slice was not written by an LLM, so the LLM-vs-LLM bias in §6 cannot explain its lead.
+Sonnet scores highest on the programmatic slice (0.996). That slice was not written by an LLM, so the LLM-vs-LLM bias in §6 cannot explain its lead. Luna is from another model family and played no part in writing the test data. It also ranks far above both classical systems on every slice. That suggests the LLM-versus-classical gap is not an artefact of Sonnet grading Sonnet-written text. The Sonnet−Luna gap (+0.08) is the part that same-family bias could inflate, so read it with more caution.
 
 ### 3.3 By phenomenon (exact match, selected)
 
@@ -85,6 +91,8 @@ Sonnet scores highest on the programmatic slice (0.996). That slice was not writ
 | malay_hokkien | 0.558 | 0.299 | 0.964 |
 | chinese | 0.481 | 0.249 | 0.975 |
 | no_location | 0.481 | 0.478 | 0.911 |
+
+Luna, for comparison: multi_event 0.811, no_location 0.625, chinese 0.848, typo 0.855. Its losses against Sonnet are concentrated in multi-event and location-null cases.
 
 Full table: `results/summary.json`. Sonnet's weakest slice is `no_location` (0.911). In these cases it sometimes returns a vague place ("hub", "lobby") where the gold location is null.
 
@@ -175,7 +183,7 @@ At 100,000 messages a day, Sonnet costs roughly **$40–230 a day**, depending o
 2. **Possible LLM self-preference.** Sonnet wrote two of the three test slices and then classified them. Mitigations:
    - A separate generator agent wrote those slices, and the classifier got blinded inputs.
    - The third slice is programmatic, and Sonnet's best score is on that slice (0.996 vs 0.948 / 0.966).
-   - The other agent's comparator (`comparators/`, GPT-6 Luna, separate model family) gives an independent cross-check once its paired scoring lands.
+   - The other agent's comparator (GPT-6 Luna, separate model family) lands in the same place: 0.895 exact match, far above classical. Its distance from Sonnet (−0.08) is the upper bound on what self-preference could explain.
 3. **The classical baselines are honest but not maximal.** Stronger classical options were not run:
    - fine-tuning a small transformer (ADR 0002, deferred)
    - training on a mix of programmatic and LLM-written messages
@@ -189,7 +197,7 @@ At 100,000 messages a day, Sonnet costs roughly **$40–230 a day**, depending o
 
 | If you need… | Pick | Why |
 |---|---|---|
-| Highest accuracy, few or no labels, fast iteration on the label set | LLM (Sonnet 5.5) | 0.977 exact match zero-shot; handles multi-event messages, decoys and code-mixing; changing a label means editing the prompt, not relabelling |
+| Highest accuracy, few or no labels, fast iteration on the label set | LLM (Sonnet 5.5; GPT-6 Luna also strong at 0.895) | 0.977 exact match zero-shot; handles multi-event messages, decoys and code-mixing; changing a label means editing the prompt, not relabelling |
 | Very high volume or very low latency, at no cost | Rules as a pre-filter or fallback | Sub-millisecond, low FER (0.11), but misses about half the no-shows and most multi-event messages |
 | A trained classical model | Only with representative training data covering many phrasings | Beats the rules in-distribution (0.83) but drops to 0.32 on new phrasings and over-fires on decoys |
 | Production path | Sonnet labels the data, then a small distilled model serves traffic, with the LLM kept for low-confidence messages | Keeps classical-level cost and latency for most traffic and LLM-level accuracy where it matters; this is the next experiment to run |
