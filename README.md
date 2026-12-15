@@ -6,6 +6,7 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 ## Contents
 
+- [Implementation roadmap](docs/implementation.md) — day-one stack, rollout stages, metrics and [proposed decisions](docs/adr/).
 - [`reports/Singlish parcel chat classifier review.md`](reports/Singlish%20parcel%20chat%20classifier%20review.md): the literature review. It covers how existing studies were conducted, how close they are to this use case, how they measured accuracy and speed, and whether a custom benchmark is needed.
 - [`research_notes/`](research_notes/): the topic notes behind the review: traditional NLP, small encoders, generative LLMs, JEV / Microsoft-Decision-1, datasets, and synthetic-evaluation methodology.
 
