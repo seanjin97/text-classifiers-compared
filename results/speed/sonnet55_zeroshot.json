@@ -1,0 +1,47 @@
+{
+  "system": "sonnet55_zeroshot",
+  "harness": "Claude Code subagents (model: sonnet), not direct API; timings are in-agent wall clock",
+  "batched": {
+    "batch_size": 250,
+    "n_batches": 8,
+    "parallel_per_wave": 4,
+    "per_message_s": {
+      "min": 0.2,
+      "median": 0.299,
+      "max": 0.329
+    },
+    "total_agent_seconds": 569.2,
+    "waves": {
+      "llm": {
+        "wall_s": 77.8,
+        "n": 1000,
+        "msgs_per_s": 12.85
+      },
+      "prog": {
+        "wall_s": 82.4,
+        "n": 1000,
+        "msgs_per_s": 12.13
+      }
+    }
+  },
+  "single_message_probes": {
+    "n": 5,
+    "in_agent_s": {
+      "median": 2.59,
+      "min": 2.26,
+      "max": 2.86
+    },
+    "harness_reported_agent_duration_s": "about 5.8-6.6",
+    "correct": "5/5"
+  },
+  "tokens": {
+    "observed_subagent_tokens_per_message_batched": 340
+  },
+  "pricing_usd_per_mtok": {
+    "input": 2.0,
+    "output": 10.0,
+    "cache_read": 0.1
+  },
+  "training_seconds": 0,
+  "model_size_bytes": null
+}

@@ -1,0 +1,284 @@
+{
+  "rules": {
+    "exact_match": 0.5675,
+    "exact_ci": [
+      0.5,
+      0.637
+    ],
+    "strict_f1": 0.4878535773710483,
+    "strict_ci": [
+      0.441,
+      0.535
+    ],
+    "lenient_f1": 0.6096505823627287,
+    "label_only_f1": 0.816638935108153,
+    "macro_f1_label_only": 0.7976159202526886,
+    "span_f1": 0.5098777046095955,
+    "false_event_rate": 0.10691003911342895,
+    "no_show_recall": 0.45374449339207046,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.666,
+      "llm_natural": 0.57,
+      "programmatic": 0.517
+    },
+    "by_phenomenon": {
+      "acronym": 0.513203214695752,
+      "chinese": 0.4810126582278481,
+      "chitchat": 0.8565400843881856,
+      "conditional_decoy": 0.6728971962616822,
+      "failed_delivery_decoy": 0.7706422018348624,
+      "habitual_decoy": 0.7916666666666666,
+      "malay_hokkien": 0.5576923076923077,
+      "mixed_realis": 0.39037433155080214,
+      "multi_event": 0.25165562913907286,
+      "negation_decoy": 0.725,
+      "no_location": 0.48109965635738833,
+      "plan_decoy": 0.8181818181818182,
+      "question_decoy": 0.8843537414965986,
+      "relayed_report": 0.3743016759776536,
+      "repeated_label": 0.19014084507042253,
+      "request_decoy": 0.8085106382978723,
+      "typo": 0.452991452991453
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.15503875968992248,
+      "plan_decoy": 0.112,
+      "question_decoy": 0.06923076923076923,
+      "conditional_decoy": 0.27058823529411763,
+      "negation_decoy": 0.1016949152542373,
+      "failed_delivery_decoy": 0.1702127659574468,
+      "habitual_decoy": 0.10344827586206896,
+      "chitchat": 0.020618556701030927
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.823841059602649,
+      "DROPPED_OFF": 0.7561327561327561,
+      "NOT_PICKED_UP_NO_SHOW": 0.5902578796561605,
+      "MISSING_NOT_FOUND": 0.8957871396895787,
+      "RETURNED_CANCELLED": 0.9220607661822986
+    },
+    "speed": {
+      "system": "rules",
+      "n_messages": 2000,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 0.06463950001034391,
+        "p95": 0.14851574994736438,
+        "p99": 0.20881168995856567,
+        "mean": 0.0733192310007098
+      },
+      "throughput_batched_msgs_per_s": 13025.26811489028,
+      "batched_wall_seconds": 0.15354770299995835,
+      "cpu_seconds_per_1k_messages": 0.07413936649999997,
+      "training_seconds": 0.0,
+      "model_size_bytes": 0,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
+  },
+  "tfidf_crf": {
+    "exact_match": 0.3815,
+    "exact_ci": [
+      0.335,
+      0.434
+    ],
+    "strict_f1": 0.4507042253521127,
+    "strict_ci": [
+      0.408,
+      0.493
+    ],
+    "lenient_f1": 0.4842156386595434,
+    "label_only_f1": 0.633317144244779,
+    "macro_f1_label_only": 0.6421988852249032,
+    "span_f1": 0.6139462407479548,
+    "false_event_rate": 0.5110821382007823,
+    "no_show_recall": 0.9118942731277533,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.432,
+      "llm_natural": 0.448,
+      "programmatic": 0.323
+    },
+    "by_phenomenon": {
+      "acronym": 0.38461538461538464,
+      "chinese": 0.2489451476793249,
+      "chitchat": 0.5485232067510548,
+      "conditional_decoy": 0.34579439252336447,
+      "failed_delivery_decoy": 0.4036697247706422,
+      "habitual_decoy": 0.3055555555555556,
+      "malay_hokkien": 0.29945054945054944,
+      "mixed_realis": 0.20320855614973263,
+      "multi_event": 0.23841059602649006,
+      "negation_decoy": 0.3625,
+      "no_location": 0.47766323024054985,
+      "plan_decoy": 0.5664335664335665,
+      "question_decoy": 0.3333333333333333,
+      "relayed_report": 0.3240223463687151,
+      "repeated_label": 0.19014084507042253,
+      "request_decoy": 0.3475177304964539,
+      "typo": 0.3333333333333333
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.627906976744186,
+      "plan_decoy": 0.376,
+      "question_decoy": 0.6230769230769231,
+      "conditional_decoy": 0.6588235294117647,
+      "negation_decoy": 0.559322033898305,
+      "failed_delivery_decoy": 0.5851063829787234,
+      "habitual_decoy": 0.6379310344827587,
+      "chitchat": 0.37628865979381443
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.5974499089253187,
+      "DROPPED_OFF": 0.5871172122492081,
+      "NOT_PICKED_UP_NO_SHOW": 0.672077922077922,
+      "MISSING_NOT_FOUND": 0.6869918699186993,
+      "RETURNED_CANCELLED": 0.6673575129533679
+    },
+    "speed": {
+      "system": "tfidf_crf",
+      "n_messages": 2000,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 1.5589380000164965,
+        "p95": 2.018846349983505,
+        "p99": 2.4249272298993674,
+        "mean": 1.594547750003585
+      },
+      "throughput_batched_msgs_per_s": 5058.612806050932,
+      "batched_wall_seconds": 0.3953653060000306,
+      "cpu_seconds_per_1k_messages": 0.19371793999999998,
+      "training_seconds": 8.69249763699986,
+      "model_size_bytes": 2482273,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
+  },
+  "tfidf_crf_t05": {
+    "exact_match": 0.395,
+    "exact_ci": [
+      0.339,
+      0.454
+    ],
+    "strict_f1": 0.4564075630252101,
+    "strict_ci": [
+      0.405,
+      0.507
+    ],
+    "lenient_f1": 0.48792016806722693,
+    "label_only_f1": 0.6323529411764707,
+    "macro_f1_label_only": 0.6297394953794329,
+    "span_f1": 0.6036269430051813,
+    "false_event_rate": 0.47979139504563234,
+    "no_show_recall": 0.9691629955947136,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.442,
+      "llm_natural": 0.454,
+      "programmatic": 0.342
+    },
+    "by_phenomenon": {
+      "acronym": 0.37543053960964407,
+      "chinese": 0.29535864978902954,
+      "chitchat": 0.6497890295358649,
+      "conditional_decoy": 0.29906542056074764,
+      "failed_delivery_decoy": 0.14678899082568808,
+      "habitual_decoy": 0.20833333333333334,
+      "malay_hokkien": 0.30494505494505497,
+      "mixed_realis": 0.22994652406417113,
+      "multi_event": 0.19536423841059603,
+      "negation_decoy": 0.525,
+      "no_location": 0.4742268041237113,
+      "plan_decoy": 0.5244755244755245,
+      "question_decoy": 0.3401360544217687,
+      "relayed_report": 0.3743016759776536,
+      "repeated_label": 0.16901408450704225,
+      "request_decoy": 0.49645390070921985,
+      "typo": 0.37606837606837606
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.4728682170542636,
+      "plan_decoy": 0.424,
+      "question_decoy": 0.6230769230769231,
+      "conditional_decoy": 0.6941176470588235,
+      "negation_decoy": 0.3728813559322034,
+      "failed_delivery_decoy": 0.851063829787234,
+      "habitual_decoy": 0.7586206896551724,
+      "chitchat": 0.25773195876288657
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.7265917602996254,
+      "DROPPED_OFF": 0.5199449793672626,
+      "NOT_PICKED_UP_NO_SHOW": 0.5789473684210525,
+      "MISSING_NOT_FOUND": 0.6558558558558558,
+      "RETURNED_CANCELLED": 0.6673575129533679
+    },
+    "speed": {}
+  },
+  "sonnet55_zeroshot": {
+    "exact_match": 0.9765,
+    "exact_ci": [
+      0.968,
+      0.983
+    ],
+    "strict_f1": 0.9729561703450419,
+    "strict_ci": [
+      0.961,
+      0.981
+    ],
+    "lenient_f1": 0.9841467205470936,
+    "label_only_f1": 0.997202362449487,
+    "macro_f1_label_only": 0.9973270886622743,
+    "span_f1": 0.9762996941896025,
+    "false_event_rate": 0.002607561929595828,
+    "no_show_recall": 0.9955947136563876,
+    "invalid_rate": 0.0005,
+    "by_source": {
+      "llm_hard": 0.966,
+      "llm_natural": 0.948,
+      "programmatic": 0.996
+    },
+    "by_phenomenon": {
+      "acronym": 0.9793340987370838,
+      "chinese": 0.9746835443037974,
+      "chitchat": 1.0,
+      "conditional_decoy": 1.0,
+      "failed_delivery_decoy": 0.9908256880733946,
+      "habitual_decoy": 1.0,
+      "malay_hokkien": 0.9642857142857143,
+      "mixed_realis": 0.9732620320855615,
+      "multi_event": 0.9536423841059603,
+      "negation_decoy": 0.975,
+      "no_location": 0.9106529209621993,
+      "plan_decoy": 0.993006993006993,
+      "question_decoy": 1.0,
+      "relayed_report": 0.994413407821229,
+      "repeated_label": 0.971830985915493,
+      "request_decoy": 0.9929078014184397,
+      "typo": 0.9829059829059829
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.0,
+      "plan_decoy": 0.0,
+      "question_decoy": 0.0,
+      "conditional_decoy": 0.0,
+      "negation_decoy": 0.01694915254237288,
+      "failed_delivery_decoy": 0.010638297872340425,
+      "habitual_decoy": 0.0,
+      "chitchat": 0.0
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.998696219035202,
+      "DROPPED_OFF": 0.9951456310679612,
+      "NOT_PICKED_UP_NO_SHOW": 0.9955947136563876,
+      "MISSING_NOT_FOUND": 1.0,
+      "RETURNED_CANCELLED": 0.9971988795518207
+    },
+    "speed": {}
+  }
+}

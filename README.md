@@ -8,6 +8,8 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 - [Implementation roadmap](docs/implementation.md) — day-one stack, rollout stages, metrics and [proposed decisions](docs/adr/).
 - [`reports/Singlish parcel chat classifier review.md`](reports/Singlish%20parcel%20chat%20classifier%20review.md): the literature review. It covers how existing studies were conducted, how close they are to this use case, how they measured accuracy and speed, and whether a custom benchmark is needed.
+- [`reports/benchmark-results.md`](reports/benchmark-results.md): benchmark results. On 2,000 held-out synthetic messages, Sonnet 5.5 zero-shot gets 0.977 exact match, hand-written rules 0.568 and TF-IDF+LR/CRF 0.382. The classical systems are 1,000× or more faster and cost about nothing to run.
+- Code: `datagen/` (synthetic data), `src/classical/`, `src/llm/`, `src/eval/`, `src/bench/`; data in `data/`, outputs in `results/`. Coordination with the parallel agent: [`state.md`](state.md).
 - [`research_notes/`](research_notes/): the topic notes behind the review: traditional NLP, small encoders, generative LLMs, JEV / Microsoft-Decision-1, datasets, and synthetic-evaluation methodology.
 
 > **Caveat:** the research was done while arxiv.org, aclanthology.org and several vendor sites were blocked. Many figures come from search excerpts and are marked `(search extract)` / `[unverified]` in the review.
@@ -15,5 +17,6 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 ## Status
 
 1. Literature review (done)
-2. Decide on and specify the custom synthetic benchmark (next)
-3. Implement the benchmark, run the systems, analyse the results
+2. Custom synthetic benchmark specified (ADRs 0004–0007) and generated: 10,000 messages (done)
+3. Classical baselines and Sonnet 5.5 run and analysed (done; see `reports/benchmark-results.md`)
+4. Next: a distilled small model trained on LLM labels (ADR 0002), real-data validation
