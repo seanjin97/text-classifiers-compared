@@ -1,0 +1,42 @@
+{"id":"f00","events":[{"label":"PICKED_UP","location_text":"AMK hub"}]}
+{"id":"f01","events":[{"label":"PICKED_UP","location_text":"blk 123 ang mo kio ave 3"}]}
+{"id":"f02","events":[{"label":"PICKED_UP","location_text":"Jurong Point"}]}
+{"id":"f03","events":[{"label":"PICKED_UP","location_text":null}]}
+{"id":"f04","events":[{"label":"DROPPED_OFF","location_text":"Tampines St 81"}]}
+{"id":"f05","events":[{"label":"DROPPED_OFF","location_text":"blk 45"}]}
+{"id":"f06","events":[{"label":"DROPPED_OFF","location_text":"blk 45"}]}
+{"id":"f07","events":[{"label":"DROPPED_OFF","location_text":null}]}
+{"id":"f08","events":[{"label":"DROPPED_OFF","location_text":"S123456"}]}
+{"id":"f09","events":[{"label":"NOT_PICKED_UP_NO_SHOW","location_text":null}]}
+{"id":"f10","events":[{"label":"NOT_PICKED_UP_NO_SHOW","location_text":"Bedok Mall"}]}
+{"id":"f11","events":[{"label":"NOT_PICKED_UP_NO_SHOW","location_text":"Clementi MRT"}]}
+{"id":"f12","events":[{"label":"MISSING_NOT_FOUND","location_text":null}]}
+{"id":"f13","events":[{"label":"MISSING_NOT_FOUND","location_text":"Tuas hub"}]}
+{"id":"f14","events":[{"label":"MISSING_NOT_FOUND","location_text":null}]}
+{"id":"f15","events":[{"label":"RETURNED_CANCELLED","location_text":null}]}
+{"id":"f16","events":[{"label":"RETURNED_CANCELLED","location_text":"hub"}]}
+{"id":"f17","events":[{"label":"RETURNED_CANCELLED","location_text":"sender"}]}
+{"id":"f18","events":[{"label":"PICKED_UP","location_text":"Bedok"},{"label":"DROPPED_OFF","location_text":"Jurong"}]}
+{"id":"f19","events":[{"label":"DROPPED_OFF","location_text":"blk 1"},{"label":"DROPPED_OFF","location_text":"blk 2"}]}
+{"id":"f20","events":[{"label":"PICKED_UP","location_text":"Tampines hub"},{"label":"DROPPED_OFF","location_text":"Tampines hub"}]}
+{"id":"f21","events":[{"label":"PICKED_UP","location_text":null}]}
+{"id":"f22","events":[{"label":"DROPPED_OFF","location_text":"blk 9"}]}
+{"id":"f23","events":[{"label":"PICKED_UP","location_text":"Woodlands MRT"},{"label":"DROPPED_OFF","location_text":"#05-12 blk 7 Yishun Ring Rd"}]}
+{"id":"f24","events":[{"label":"PICKED_UP","location_text":"Singapore 560123"}]}
+{"id":"f25","events":[]}
+{"id":"f26","events":[]}
+{"id":"f27","events":[]}
+{"id":"f28","events":[]}
+{"id":"f29","events":[]}
+{"id":"f30","events":[]}
+{"id":"f31","events":[]}
+{"id":"f32","events":[]}
+{"id":"f33","events":[]}
+{"id":"f34","events":[]}
+{"id":"f35","events":[]}
+{"id":"f36","events":[]}
+{"id":"f37","events":[]}
+{"id":"f38","events":[]}
+{"id":"f39","events":[{"label":"PICKED_UP","location_text":"Paya Lebar Square"},{"label":"MISSING_NOT_FOUND","location_text":"van"}]}
+{"id":"f40","events":[{"label":"NOT_PICKED_UP_NO_SHOW","location_text":"Ubi Techpark"}]}
+{"id":"f41","events":[{"label":"DROPPED_OFF","location_text":"blk 88"},{"label":"DROPPED_OFF","location_text":"blk 90"},{"label":"RETURNED_CANCELLED","location_text":"hub"}]}

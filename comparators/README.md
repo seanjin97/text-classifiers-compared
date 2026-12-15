@@ -1,5 +1,6 @@
 # Independent benchmark comparators
 
+**Primary LLM comparator** — [GPT-6 Luna pilot and full run protocol](pilot/README.md). Replace "$SONNET" below with the resolved Luna path for the primary comparison. Sonnet is optional and independently owned.
 Use the same train and test JSONL as [ADR 0004](../docs/adr/0004-synthetic-benchmark-data.md). Run from this directory with Python 3.12. The local model uses scikit-learn 1.8.0 and NumPy 2.3.5.
 
 ```sh
