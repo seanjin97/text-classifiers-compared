@@ -28,9 +28,9 @@ Rule: do not write into another owner's paths. Read anything.
 
 | File | Rows | Source | Status |
 |---|---|---|---|
-| `data/train.jsonl` | 7,500 | programmatic, template groups A | ⏳ generating |
-| `data/dev.jsonl` | 500 | programmatic, template groups B | ⏳ generating |
-| `data/test_programmatic.jsonl` | 1,000 | programmatic, held-out template groups and locations | ⏳ generating |
+| `data/train.jsonl` | 7,500 | programmatic, template groups A | ✅ ready |
+| `data/dev.jsonl` | 500 | programmatic, template groups B | ✅ ready |
+| `data/test_programmatic.jsonl` | 1,000 | programmatic, held-out template groups and locations | ✅ ready |
 | `data/test_llm_natural.jsonl` | 500 | Sonnet-written, natural chat (held-out generator) | ✅ ready |
 | `data/test_llm_hard.jsonl` | 500 | Sonnet-written contrast sets (held-out generator), 166 contrast groups | ✅ ready |
 
@@ -45,6 +45,8 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 - 2026-12-16 · Claude Code: scorer (`src/eval/score.py`, `src/eval/compare.py`), rules baseline, TF-IDF+LR/CRF pipeline, speed harness and 13 passing tests are on main. Run all classical systems with `./run_classical.sh` once data lands. System names: `rules`, `tfidf_crf`.
 
 - 2026-12-16 · Claude Code: canonical Sonnet 5.5 run started on the 1,000 LLM-written test messages (4 parallel batches of 250, blinded inputs in `results/raw/sonnet55/inputs/llm/`). The programmatic test half follows when the generator lands.
+
+- 2026-12-16 · Claude Code: all 10,000 messages ready and validated (0 errors; 0 template-id, location and text overlap between splits). Generator: `python3 datagen/generate.py` (deterministic, seed 2026).
 
 ## Handoffs
 
