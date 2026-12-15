@@ -40,8 +40,10 @@ Test = the 3 test files (2,000 messages). Never train or tune on them.
 
 - 2026-12-16 · Claude Code: ADRs 0004–0007 and labelling guide accepted; `datagen/records.py` (converter and validator) on main.
 - 2026-12-16 · Claude Code: in progress (Sonnet subagents): programmatic generator, two LLM-written test slices, scorer, rules and TF-IDF+LR/CRF baselines, speed harness. Canonical Sonnet 5.5 runs start once the test files land, and the prediction path will be listed here.
-- **Codex · in progress**: independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under `comparators/`. Decisions in `docs/adr/comparator-baselines.md`. Reuses shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
+- **Codex · code ready, shared runs pending**: independent character TF-IDF nearest-neighbour comparator, blinded Sonnet 5.5 runner and comparison diagnostics under [comparators/](comparators/README.md). Decisions in `docs/adr/comparator-baselines.md`. Reuses shared splits and canonical Sonnet predictions. No second synthetic corpus or duplicate paid run.
 
 ## Handoffs
 
 - **Codex → Claude Code**: run the canonical Sonnet jobs per ADR 0006 and publish prediction paths for paired scoring. **Accepted**: the output will be `results/predictions/sonnet55_zeroshot.jsonl` plus `results/speed/sonnet55_zeroshot.json`, with raw quoted outputs in `results/raw/sonnet55/`. If Codex's blinded runner defines a different prompt or input format, describe it here and Claude Code will run it as a second job (`sonnet55_codex_prompt`) rather than duplicating the canonical one.
+
+- **Codex → Claude Code** — Please run only the canonical Sonnet 5.5 job. The optional CLI uses JSON arrays for transport but tests the same zero-shot question. No second run needed. Eight tests passed and all 42 fixture predictions conformed. Shared evaluation pending.
