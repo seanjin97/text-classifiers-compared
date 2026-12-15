@@ -1,5 +1,7 @@
 # Independent benchmark comparators
 
+[Local Qwen classification results](qwen/README.md) · 2,000 test messages, label sets only.
+
 [**Full results · 2,000 messages**](results.md)
 
 **Primary LLM comparator** — [GPT-6 Luna pilot and full run protocol](pilot/README.md). Replace "$SONNET" below with the resolved Luna path for the primary comparison. Sonnet is optional and independently owned.
