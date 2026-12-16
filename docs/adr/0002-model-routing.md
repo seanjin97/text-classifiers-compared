@@ -1,10 +1,9 @@
-# 0002 · Earn each extra model with a measured gain
+# 0002 · When to add model routing
 
-**Proposed for review** · [ADR 0008](0008-distilled-student.md) specifies a routing experiment. Production routing remains undecided. Compare against the standalone local and LLM baselines ([ADR 0006](0006-llm-baseline.md)) · [Roadmap](../implementation.md) · [Evidence](../../reports/Singlish%20parcel%20chat%20classifier%20review.md)
+**Proposed for review** · [Roadmap](../implementation.md) · [Experiment design](0008-distilled-student.md)
 
-- **Context** — Labels may change early. Published studies give little evidence about event-location pairing in Singlish.
-- **Start** — A prompted model can return complete events before training data exists. Keep a CPU lexical baseline to measure the value of context.
-- **Stable labels** — Test a multilingual encoder on adjudicated examples. Keep the cheaper baseline if it meets the same quality and latency requirements.
-- **Routing** — Tune per-label accept and reject thresholds on development data. Escalate uncertain labels, conflicting cues and ambiguous links. Compare against always-local and always-LLM runs.
-- **Alternatives** — JEV and Microsoft-Decision-1 can score label questions. Include all questions and a separate location extractor in their cost. Use a full extractor for unresolved spans.
-- **Consequence** — A cascade adds calibration work and slower tail requests. Drop it if a single model meets the same constraints at lower cost. Recalibrate after schema or model changes.
+- **Starting point** — Use direct Sonnet inference for the pilot. Evaluate Luna as a standalone alternative. One model handles each message, with no training or routing prerequisite.
+- **Evidence** — [Synthetic exact match](../../results/summary.json) was 97.65% for Sonnet and 89.55% for Luna. The [distillation experiment](../../reports/distillation-results.md) reached about 84.7% with 17% of messages routed to Sonnet. The simulation does not establish production latency or savings.
+- **Trigger** — Consider a student or cascade if measured constraints rule out direct inference or there is a clear operational gain. Verify that every model receiving chat content meets privacy requirements.
+- **Evaluation** — Tune thresholds on development chats only. Freeze them before testing. Compare direct, local and routed inference on matched conversations. Include actual escalation, review, tail latency and cost. Accept extra complexity only if the candidate clears the same quality limits.
+- **Scope** — Per-chat timeline construction is a separate future task. It can consume validated message events from any qualifying model.

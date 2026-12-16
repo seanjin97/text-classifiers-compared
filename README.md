@@ -6,6 +6,8 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 ## Start here
 
+**First milestone** — Label each message with one Sonnet 5.5 call, without additional training. Evaluate Luna on the same inputs. The [roadmap](docs/implementation.md) leads from validated events to a future timeline for each chat.
+
 - [Run the Sonnet JSON worker](docs/sonnet-worker.md) locally or on Cloud Run.
 - [Replay the benchmark](docs/replay.md) using frozen predictions or retrain local classifiers.
 - [Implementation roadmap](docs/implementation.md) · [Architecture decisions](docs/adr/) · [Inference settings](docs/inference-config.md)
@@ -35,4 +37,5 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 2. Custom synthetic benchmark specified (ADRs 0004–0007) and generated: 10,000 messages (done)
 3. Classical baselines and Sonnet 5.5 run and analysed (done; see `reports/benchmark-results.md`)
 4. Distilled small model and Sonnet fallback (done; [distillation report](reports/distillation-results.md)): `distil_mt5` 0.751 on CPU, 0.847 with 17% sent to Sonnet
-5. Next: validation on real data, and direct-API LLM runs with logged inference settings
+5. Next — Validate direct inference on real chats and measure API cost and latency.
+6. Future — Build per-chat timelines with links to the source messages.
