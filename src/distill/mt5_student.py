@@ -196,12 +196,13 @@ def exact_match(model, idmap, tok, recs, batch_size=64):
 # ------------------------------------------------------------------ train
 def log_to(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    f = open(path, "a", encoding="utf-8")
 
     def log(msg):
         line = f"[{time.strftime('%H:%M:%S')}] {msg}"
         print(line, flush=True)
-        f.write(line + "\n"); f.flush()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:  # reopen each time: robust to the file being replaced
+            f.write(line + "\n")
     return log
 
 

@@ -21,6 +21,17 @@ SYSTEMS = {"rules": "src.classical.rules", "tfidf_crf": "src.classical.tfidf_crf
 WARMUP = 50
 
 
+def module_for(system):
+    """Systems not listed explicitly map by name: *mt5* -> seq2seq student, distil_tfidf* -> tfidf_crf."""
+    if system in SYSTEMS:
+        return SYSTEMS[system]
+    if "mt5" in system:
+        return "src.distill.mt5_student"
+    if system.startswith("distil_tfidf"):
+        return "src.classical.tfidf_crf"
+    raise SystemExit(f"unknown system {system}")
+
+
 def cpu_info():
     model = None
     try:
@@ -45,11 +56,14 @@ def size_on_disk(paths):
     return total
 
 
-def measure(predictor, texts, warmup=WARMUP):
+def measure(predictor, texts, warmup=WARMUP, latency_n=None):
+    """Batch-1 latency over the first `latency_n` texts (default all) after `warmup` calls; batched throughput
+    over all texts in one predict_batch call."""
     for i in range(warmup):
         predictor.predict(texts[i % len(texts)])
     lat = []
-    for t in texts:
+    lat_texts = texts if latency_n is None else texts[:latency_n]
+    for t in lat_texts:
         t0 = time.perf_counter()
         predictor.predict(t)
         lat.append((time.perf_counter() - t0) * 1000)
@@ -58,7 +72,7 @@ def measure(predictor, texts, warmup=WARMUP):
     wall, cpu = time.perf_counter() - t0, time.process_time() - c0
     p50, p95, p99 = np.percentile(lat, [50, 95, 99])
     return {
-        "n_messages": len(texts), "warmup_calls": warmup,
+        "n_messages": len(texts), "n_latency_messages": len(lat_texts), "warmup_calls": warmup,
         "latency_batch1_ms": {"p50": float(p50), "p95": float(p95), "p99": float(p99), "mean": float(np.mean(lat))},
         "throughput_batched_msgs_per_s": len(texts) / wall, "batched_wall_seconds": wall,
         "cpu_seconds_per_1k_messages": cpu / len(texts) * 1000,
@@ -67,16 +81,18 @@ def measure(predictor, texts, warmup=WARMUP):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--system", required=True, choices=sorted(SYSTEMS))
+    ap.add_argument("--system", required=True)
+    ap.add_argument("--latency-n", type=int, default=None, help="messages for batch-1 latency (default: all)")
+    ap.add_argument("--batch-size", type=int, default=32, help="mt5 batched-throughput batch size")
     ap.add_argument("--test", nargs="+", required=True)
     ap.add_argument("--model-dir", default=None)
     ap.add_argument("--out-dir", default="results/speed")
     a = ap.parse_args(argv)
-    mod = importlib.import_module(SYSTEMS[a.system])
+    mod = importlib.import_module(module_for(a.system))
     model_dir = a.model_dir or f"models/{a.system}"
-    pred = mod.Predictor(model_dir)
+    pred = mod.Predictor(model_dir, a.batch_size) if "mt5" in a.system else mod.Predictor(model_dir)
     texts = [r["text"] for r in read_many(a.test)]
-    res = {"system": a.system, **measure(pred, texts)}
+    res = {"system": a.system, **measure(pred, texts, latency_n=a.latency_n)}
     log = os.path.join(model_dir, "train_log.json")
     res["training_seconds"] = json.load(open(log))["training_seconds"] if os.path.exists(log) else 0.0
     res["model_size_bytes"] = size_on_disk(pred.model_paths())
