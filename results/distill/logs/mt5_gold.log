@@ -10,3 +10,6 @@
 [01:47:16] ep 1 step 450/1876 loss 3.3658 lr 4.00e-04 s/step 0.577 elapsed 270s
 [01:47:35] epoch 1 done: train loss 3.2480 dev exact 0.5880 dev invalid 0.0100 elapsed 289s
 [01:47:35] saved best (epoch 1) -> models/mt5_gold
+[01:48:01] ep 2 step 500/1876 loss 0.3977 lr 3.86e-04 s/step 0.784 elapsed 315s
+[01:48:29] ep 2 step 550/1876 loss 0.3689 lr 3.72e-04 s/step 0.566 elapsed 344s
+[01:49:00] ep 2 step 600/1876 loss 0.3587 lr 3.58e-04 s/step 0.603 elapsed 374s
