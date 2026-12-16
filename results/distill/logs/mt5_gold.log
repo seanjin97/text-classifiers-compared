@@ -35,3 +35,10 @@
 [01:57:19] saved best (epoch 3) -> models/mt5_gold
 [01:57:44] ep 4 step 1450/1876 loss 0.1970 lr 1.19e-04 s/step 0.582 elapsed 899s
 [01:58:12] ep 4 step 1500/1876 loss 0.1985 lr 1.05e-04 s/step 0.550 elapsed 926s
+[01:58:44] ep 4 step 1550/1876 loss 0.1981 lr 9.14e-05 s/step 0.652 elapsed 959s
+[01:59:16] ep 4 step 1600/1876 loss 0.1979 lr 7.74e-05 s/step 0.635 elapsed 990s
+[01:59:46] ep 4 step 1650/1876 loss 0.1947 lr 6.34e-05 s/step 0.605 elapsed 1021s
+[02:00:14] ep 4 step 1700/1876 loss 0.1954 lr 4.94e-05 s/step 0.559 elapsed 1049s
+[02:00:44] ep 4 step 1750/1876 loss 0.1935 lr 3.53e-05 s/step 0.583 elapsed 1078s
+[02:01:12] ep 4 step 1800/1876 loss 0.1934 lr 2.13e-05 s/step 0.570 elapsed 1106s
+[02:01:42] ep 4 step 1850/1876 loss 0.1935 lr 7.29e-06 s/step 0.604 elapsed 1137s
