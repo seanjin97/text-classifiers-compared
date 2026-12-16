@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!demo.py
+!requirements-demo.txt
+!docs/
+docs/*
+!docs/labeling-guidelines.md

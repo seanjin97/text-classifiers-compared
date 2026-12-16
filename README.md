@@ -6,6 +6,8 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 ## Contents
 
+- [Run the Sonnet 5.5 JSON worker](docs/sonnet-worker.md) — local Docker and private Google Cloud Run deployment.
+
 - [Codex benchmark and replay](comparators/results.md) — GPT-6 Luna, three CPU classifiers and a paired comparison with Sonnet on all 2,000 messages.
 - [Implementation roadmap](docs/implementation.md) — day-one stack, rollout stages, metrics and [proposed decisions](docs/adr/).
 - [`reports/Singlish parcel chat classifier review.md`](reports/Singlish%20parcel%20chat%20classifier%20review.md): the literature review. It covers how existing studies were conducted, how close they are to this use case, how they measured accuracy and speed, and whether a custom benchmark is needed.
