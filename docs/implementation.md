@@ -9,7 +9,7 @@ The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20revie
 - **CPU reference** — Start with rules for known acronyms and request cues. On [label sets alone](../comparators/qwen/README.md), rules reached 78.85% exact match and frozen Qwen2.5-0.5B with a logistic layer reached 46.10%. Keep span extraction in the separate end-to-end score.
 
 - **Python + uv** — Pin dependencies. Use JSONL for examples and predictions. Record message ID, split, source family and schema version.
-- **Pydantic + pytest** — Validate the [event contract and examples](adr/0001-output-contract.md). Preserve original text for spans. Normalise a separate copy for matching.
+- **Pydantic + pytest** — Validate the [event contract and examples](adr/0001-output-contract.md). Preserve original text for spans. Test cleaning on a separate copy using the [preprocessing and tokenisation plan](preprocessing.md).
 - **One fast instruction model** — Use an approved structured-output API or a local model for sensitive chat. Pin the model and prompt. Ask for verbatim location quotes, resolve unique matches to offsets and flag ambiguous matches for review.
 - **scikit-learn** — Score predictions. Once each label has positives and negatives, combine word 1–2 grams and character 3–5 grams with TF-IDF and one-vs-rest logistic regression.
 - **First deliverable** — Hand-label 30 development messages covering all labels, none and multi-event cases. Run a batch and inspect every mismatch. Save a repeatable test for each new failure. Keep this set separate from final scoring.
