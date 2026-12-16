@@ -1,0 +1,21 @@
+{
+  "system": "distil_tfidf_genlabels",
+  "n_messages": 2000,
+  "n_latency_messages": 2000,
+  "warmup_calls": 50,
+  "latency_batch1_ms": {
+    "p50": 1.542803999655007,
+    "p95": 1.904188900061854,
+    "p99": 2.1780603294973844,
+    "mean": 1.5628497864813653
+  },
+  "throughput_batched_msgs_per_s": 5987.5135613771545,
+  "batched_wall_seconds": 0.3340284710002379,
+  "cpu_seconds_per_1k_messages": 0.16697741000000033,
+  "training_seconds": 29.71820879699999,
+  "model_size_bytes": 4188349,
+  "cpu": {
+    "nproc": 4,
+    "model_name": "Intel(R) Xeon(R) Processor"
+  }
+}

@@ -159,6 +159,67 @@
       }
     }
   },
+  "tfidf_crf_t05": {
+    "exact_match": 0.395,
+    "exact_ci": [
+      0.339,
+      0.454
+    ],
+    "strict_f1": 0.4564075630252101,
+    "strict_ci": [
+      0.405,
+      0.507
+    ],
+    "lenient_f1": 0.48792016806722693,
+    "label_only_f1": 0.6323529411764707,
+    "macro_f1_label_only": 0.6297394953794329,
+    "span_f1": 0.6036269430051813,
+    "false_event_rate": 0.47979139504563234,
+    "no_show_recall": 0.9691629955947136,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.442,
+      "llm_natural": 0.454,
+      "programmatic": 0.342
+    },
+    "by_phenomenon": {
+      "acronym": 0.37543053960964407,
+      "chinese": 0.29535864978902954,
+      "chitchat": 0.6497890295358649,
+      "conditional_decoy": 0.29906542056074764,
+      "failed_delivery_decoy": 0.14678899082568808,
+      "habitual_decoy": 0.20833333333333334,
+      "malay_hokkien": 0.30494505494505497,
+      "mixed_realis": 0.22994652406417113,
+      "multi_event": 0.19536423841059603,
+      "negation_decoy": 0.525,
+      "no_location": 0.4742268041237113,
+      "plan_decoy": 0.5244755244755245,
+      "question_decoy": 0.3401360544217687,
+      "relayed_report": 0.3743016759776536,
+      "repeated_label": 0.16901408450704225,
+      "request_decoy": 0.49645390070921985,
+      "typo": 0.37606837606837606
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.4728682170542636,
+      "plan_decoy": 0.424,
+      "question_decoy": 0.6230769230769231,
+      "conditional_decoy": 0.6941176470588235,
+      "negation_decoy": 0.3728813559322034,
+      "failed_delivery_decoy": 0.851063829787234,
+      "habitual_decoy": 0.7586206896551724,
+      "chitchat": 0.25773195876288657
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.7265917602996254,
+      "DROPPED_OFF": 0.5199449793672626,
+      "NOT_PICKED_UP_NO_SHOW": 0.5789473684210525,
+      "MISSING_NOT_FOUND": 0.6558558558558558,
+      "RETURNED_CANCELLED": 0.6673575129533679
+    },
+    "speed": {}
+  },
   "distil_tfidf": {
     "exact_match": 0.593,
     "exact_ci": [
@@ -218,7 +279,108 @@
       "MISSING_NOT_FOUND": 0.8032786885245902,
       "RETURNED_CANCELLED": 0.8361290322580645
     },
-    "speed": {}
+    "speed": {
+      "system": "distil_tfidf",
+      "n_messages": 2000,
+      "n_latency_messages": 2000,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 1.5451174995178008,
+        "p95": 1.910229499799243,
+        "p99": 2.1762948304240126,
+        "mean": 1.5646021420093348
+      },
+      "throughput_batched_msgs_per_s": 6472.715081896128,
+      "batched_wall_seconds": 0.3089893460000894,
+      "cpu_seconds_per_1k_messages": 0.15440675450000008,
+      "training_seconds": 26.47375675799998,
+      "model_size_bytes": 4193605,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
+  },
+  "distil_tfidf_genlabels": {
+    "exact_match": 0.552,
+    "exact_ci": [
+      0.503,
+      0.604
+    ],
+    "strict_f1": 0.6008141112618725,
+    "strict_ci": [
+      0.552,
+      0.644
+    ],
+    "lenient_f1": 0.6219810040705563,
+    "label_only_f1": 0.7473541383989144,
+    "macro_f1_label_only": 0.7487981988320932,
+    "span_f1": 0.7263556116015132,
+    "false_event_rate": 0.3363754889178618,
+    "no_show_recall": 0.9691629955947136,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.566,
+      "llm_natural": 0.584,
+      "programmatic": 0.529
+    },
+    "by_phenomenon": {
+      "acronym": 0.4971297359357061,
+      "chinese": 0.459915611814346,
+      "chitchat": 0.7805907172995781,
+      "conditional_decoy": 0.45794392523364486,
+      "failed_delivery_decoy": 0.42201834862385323,
+      "habitual_decoy": 0.4166666666666667,
+      "malay_hokkien": 0.4697802197802198,
+      "mixed_realis": 0.40106951871657753,
+      "multi_event": 0.4105960264900662,
+      "negation_decoy": 0.6625,
+      "no_location": 0.6288659793814433,
+      "plan_decoy": 0.6713286713286714,
+      "question_decoy": 0.42857142857142855,
+      "relayed_report": 0.5418994413407822,
+      "repeated_label": 0.38028169014084506,
+      "request_decoy": 0.6950354609929078,
+      "typo": 0.5384615384615384
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.27906976744186046,
+      "plan_decoy": 0.288,
+      "question_decoy": 0.5230769230769231,
+      "conditional_decoy": 0.5411764705882353,
+      "negation_decoy": 0.2711864406779661,
+      "failed_delivery_decoy": 0.5638297872340425,
+      "habitual_decoy": 0.5172413793103449,
+      "chitchat": 0.13917525773195877
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.7802197802197802,
+      "DROPPED_OFF": 0.7836538461538461,
+      "NOT_PICKED_UP_NO_SHOW": 0.6349206349206349,
+      "MISSING_NOT_FOUND": 0.8081180811808117,
+      "RETURNED_CANCELLED": 0.7370786516853932
+    },
+    "speed": {
+      "system": "distil_tfidf_genlabels",
+      "n_messages": 2000,
+      "n_latency_messages": 2000,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 1.542803999655007,
+        "p95": 1.904188900061854,
+        "p99": 2.1780603294973844,
+        "mean": 1.5628497864813653
+      },
+      "throughput_batched_msgs_per_s": 5987.5135613771545,
+      "batched_wall_seconds": 0.3340284710002379,
+      "cpu_seconds_per_1k_messages": 0.16697741000000033,
+      "training_seconds": 29.71820879699999,
+      "model_size_bytes": 4188349,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
   },
   "mt5_gold": {
     "exact_match": 0.6455,
@@ -300,6 +462,148 @@
         "model_name": "Intel(R) Xeon(R) Processor"
       }
     }
+  },
+  "distil_mt5": {
+    "exact_match": 0.7515,
+    "exact_ci": [
+      0.698,
+      0.8
+    ],
+    "strict_f1": 0.7392657125077784,
+    "strict_ci": [
+      0.679,
+      0.793
+    ],
+    "lenient_f1": 0.7722464219041694,
+    "label_only_f1": 0.8444306160547606,
+    "macro_f1_label_only": 0.8400941532826357,
+    "span_f1": 0.8391554702495202,
+    "false_event_rate": 0.13298565840938723,
+    "no_show_recall": 0.8281938325991189,
+    "invalid_rate": 0.001,
+    "by_source": {
+      "llm_hard": 0.764,
+      "llm_natural": 0.8,
+      "programmatic": 0.721
+    },
+    "by_phenomenon": {
+      "acronym": 0.7003444316877153,
+      "chinese": 0.6624472573839663,
+      "chitchat": 0.9029535864978903,
+      "conditional_decoy": 0.9252336448598131,
+      "failed_delivery_decoy": 0.48623853211009177,
+      "habitual_decoy": 0.7083333333333334,
+      "malay_hokkien": 0.7032967032967034,
+      "mixed_realis": 0.5721925133689839,
+      "multi_event": 0.4602649006622517,
+      "negation_decoy": 0.8125,
+      "no_location": 0.6116838487972509,
+      "plan_decoy": 0.8461538461538461,
+      "question_decoy": 0.9115646258503401,
+      "relayed_report": 0.6927374301675978,
+      "repeated_label": 0.5352112676056338,
+      "request_decoy": 0.8581560283687943,
+      "typo": 0.6410256410256411
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.12403100775193798,
+      "plan_decoy": 0.12,
+      "question_decoy": 0.046153846153846156,
+      "conditional_decoy": 0.047058823529411764,
+      "negation_decoy": 0.1694915254237288,
+      "failed_delivery_decoy": 0.46808510638297873,
+      "habitual_decoy": 0.27586206896551724,
+      "chitchat": 0.02577319587628866
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.8272859216255443,
+      "DROPPED_OFF": 0.8460634547591069,
+      "NOT_PICKED_UP_NO_SHOW": 0.7550200803212851,
+      "MISSING_NOT_FOUND": 0.8601694915254238,
+      "RETURNED_CANCELLED": 0.9119318181818182
+    },
+    "speed": {
+      "system": "distil_mt5",
+      "n_messages": 2000,
+      "n_latency_messages": 200,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 75.7721029995082,
+        "p95": 241.2918267500116,
+        "p99": 295.11288402998593,
+        "mean": 94.53925626500677
+      },
+      "throughput_batched_msgs_per_s": 55.16867599583602,
+      "batched_wall_seconds": 36.252456016,
+      "cpu_seconds_per_1k_messages": 71.8571007285,
+      "training_seconds": 1772.100965648,
+      "model_size_bytes": 301557584,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
+  },
+  "gpt6_luna_codex": {
+    "exact_match": 0.8955,
+    "exact_ci": [
+      0.871,
+      0.917
+    ],
+    "strict_f1": 0.8897908211052139,
+    "strict_ci": [
+      0.863,
+      0.913
+    ],
+    "lenient_f1": 0.915391820168592,
+    "label_only_f1": 0.973462379019669,
+    "macro_f1_label_only": 0.9704575372832955,
+    "span_f1": 0.9124389327320556,
+    "false_event_rate": 0.020860495436766623,
+    "no_show_recall": 0.8722466960352423,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.926,
+      "llm_natural": 0.862,
+      "programmatic": 0.897
+    },
+    "by_phenomenon": {
+      "acronym": 0.9001148105625718,
+      "chinese": 0.8481012658227848,
+      "chitchat": 0.9831223628691983,
+      "conditional_decoy": 0.9906542056074766,
+      "failed_delivery_decoy": 0.9541284403669725,
+      "habitual_decoy": 0.9166666666666666,
+      "malay_hokkien": 0.8626373626373627,
+      "mixed_realis": 0.8449197860962567,
+      "multi_event": 0.8112582781456954,
+      "negation_decoy": 0.95,
+      "no_location": 0.6254295532646048,
+      "plan_decoy": 0.986013986013986,
+      "question_decoy": 0.8775510204081632,
+      "relayed_report": 0.8715083798882681,
+      "repeated_label": 0.8450704225352113,
+      "request_decoy": 0.9716312056737588,
+      "typo": 0.8547008547008547
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.015503875968992248,
+      "plan_decoy": 0.008,
+      "question_decoy": 0.07692307692307693,
+      "conditional_decoy": 0.0,
+      "negation_decoy": 0.01694915254237288,
+      "failed_delivery_decoy": 0.0425531914893617,
+      "habitual_decoy": 0.034482758620689655,
+      "chitchat": 0.0
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.9934469200524246,
+      "DROPPED_OFF": 0.9828009828009829,
+      "NOT_PICKED_UP_NO_SHOW": 0.9317647058823529,
+      "MISSING_NOT_FOUND": 0.9848156182212581,
+      "RETURNED_CANCELLED": 0.9594594594594594
+    },
+    "speed": {}
   },
   "sonnet55_zeroshot": {
     "exact_match": 0.9765,

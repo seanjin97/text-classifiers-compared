@@ -1,0 +1,325 @@
+{
+  "n_messages": 2000,
+  "n_gold_events": 1609,
+  "n_pred_events": 1605,
+  "exact_match": 0.7515,
+  "exact_match_event_bearing": 0.6796431467964315,
+  "n_event_bearing": 1233,
+  "event_strict": {
+    "precision": 0.7401869158878505,
+    "recall": 0.7383467992541951,
+    "f1": 0.7392657125077784,
+    "tp": 1188,
+    "fp": 417,
+    "fn": 421
+  },
+  "event_lenient": {
+    "precision": 0.773208722741433,
+    "recall": 0.7712865133623369,
+    "f1": 0.7722464219041694,
+    "tp": 1241,
+    "fp": 364,
+    "fn": 368
+  },
+  "event_label_only": {
+    "precision": 0.8454828660436137,
+    "recall": 0.8433809819763829,
+    "f1": 0.8444306160547606,
+    "tp": 1357,
+    "fp": 248,
+    "fn": 252
+  },
+  "per_label_strict": {
+    "PICKED_UP": {
+      "precision": 0.8131147540983606,
+      "recall": 0.6458333333333334,
+      "f1": 0.7198838896952104,
+      "tp": 248,
+      "fp": 57,
+      "fn": 136,
+      "support": 384
+    },
+    "DROPPED_OFF": {
+      "precision": 0.730593607305936,
+      "recall": 0.774818401937046,
+      "f1": 0.7520564042303173,
+      "tp": 320,
+      "fp": 118,
+      "fn": 93,
+      "support": 413
+    },
+    "NOT_PICKED_UP_NO_SHOW": {
+      "precision": 0.6494464944649446,
+      "recall": 0.775330396475771,
+      "f1": 0.7068273092369478,
+      "tp": 176,
+      "fp": 95,
+      "fn": 51,
+      "support": 227
+    },
+    "MISSING_NOT_FOUND": {
+      "precision": 0.7078189300411523,
+      "recall": 0.7510917030567685,
+      "f1": 0.728813559322034,
+      "tp": 172,
+      "fp": 71,
+      "fn": 57,
+      "support": 229
+    },
+    "RETURNED_CANCELLED": {
+      "precision": 0.7816091954022989,
+      "recall": 0.7640449438202247,
+      "f1": 0.7727272727272727,
+      "tp": 272,
+      "fp": 76,
+      "fn": 84,
+      "support": 356
+    }
+  },
+  "macro_f1_strict": 0.7360616870423564,
+  "micro_f1_strict": 0.7392657125077784,
+  "per_label_label_only": {
+    "PICKED_UP": {
+      "precision": 0.9344262295081968,
+      "recall": 0.7421875,
+      "f1": 0.8272859216255443,
+      "tp": 285,
+      "fp": 20,
+      "fn": 99,
+      "support": 384
+    },
+    "DROPPED_OFF": {
+      "precision": 0.821917808219178,
+      "recall": 0.8716707021791767,
+      "f1": 0.8460634547591069,
+      "tp": 360,
+      "fp": 78,
+      "fn": 53,
+      "support": 413
+    },
+    "NOT_PICKED_UP_NO_SHOW": {
+      "precision": 0.6937269372693727,
+      "recall": 0.8281938325991189,
+      "f1": 0.7550200803212851,
+      "tp": 188,
+      "fp": 83,
+      "fn": 39,
+      "support": 227
+    },
+    "MISSING_NOT_FOUND": {
+      "precision": 0.8353909465020576,
+      "recall": 0.8864628820960698,
+      "f1": 0.8601694915254238,
+      "tp": 203,
+      "fp": 40,
+      "fn": 26,
+      "support": 229
+    },
+    "RETURNED_CANCELLED": {
+      "precision": 0.9224137931034483,
+      "recall": 0.901685393258427,
+      "f1": 0.9119318181818182,
+      "tp": 321,
+      "fp": 27,
+      "fn": 35,
+      "support": 356
+    }
+  },
+  "macro_f1_label_only": 0.8400941532826357,
+  "micro_f1_label_only": 0.8444306160547606,
+  "location_span": {
+    "precision": 0.836906584992343,
+    "recall": 0.8414164742109315,
+    "f1": 0.8391554702495202,
+    "tp": 1093,
+    "fp": 213,
+    "fn": 206
+  },
+  "n_gold_empty": 767,
+  "false_event_rate": 0.13298565840938723,
+  "false_event_rate_valid_only": 0.13298565840938723,
+  "no_show_recall": 0.8281938325991189,
+  "no_show_recall_strict": 0.775330396475771,
+  "invalid_rate": 0.001,
+  "n_missing_predictions": 0,
+  "slices": {
+    "phenomenon:acronym": {
+      "n": 871,
+      "exact_match": 0.7003444316877153,
+      "strict_f1": 0.7322599880739417,
+      "invalid_rate": 0.001148105625717566
+    },
+    "phenomenon:chinese": {
+      "n": 237,
+      "exact_match": 0.6624472573839663,
+      "strict_f1": 0.7287449392712552,
+      "invalid_rate": 0.008438818565400843
+    },
+    "phenomenon:chitchat": {
+      "n": 237,
+      "exact_match": 0.9029535864978903,
+      "strict_f1": 0.6964285714285714,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:conditional_decoy": {
+      "n": 107,
+      "exact_match": 0.9252336448598131,
+      "strict_f1": 0.8059701492537314,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:failed_delivery_decoy": {
+      "n": 109,
+      "exact_match": 0.48623853211009177,
+      "strict_f1": 0.3125,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:habitual_decoy": {
+      "n": 72,
+      "exact_match": 0.7083333333333334,
+      "strict_f1": 0.5283018867924528,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:malay_hokkien": {
+      "n": 364,
+      "exact_match": 0.7032967032967034,
+      "strict_f1": 0.6882067851373183,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:mixed_realis": {
+      "n": 187,
+      "exact_match": 0.5721925133689839,
+      "strict_f1": 0.7195121951219512,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:multi_event": {
+      "n": 302,
+      "exact_match": 0.4602649006622517,
+      "strict_f1": 0.7350835322195705,
+      "invalid_rate": 0.006622516556291391
+    },
+    "phenomenon:negation_decoy": {
+      "n": 80,
+      "exact_match": 0.8125,
+      "strict_f1": 0.7246376811594203,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:no_location": {
+      "n": 291,
+      "exact_match": 0.6116838487972509,
+      "strict_f1": 0.7036082474226805,
+      "invalid_rate": 0.003436426116838488
+    },
+    "phenomenon:plan_decoy": {
+      "n": 143,
+      "exact_match": 0.8461538461538461,
+      "strict_f1": 0.5,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:question_decoy": {
+      "n": 147,
+      "exact_match": 0.9115646258503401,
+      "strict_f1": 0.6938775510204083,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:relayed_report": {
+      "n": 179,
+      "exact_match": 0.6927374301675978,
+      "strict_f1": 0.7598253275109169,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:repeated_label": {
+      "n": 142,
+      "exact_match": 0.5352112676056338,
+      "strict_f1": 0.7993527508090615,
+      "invalid_rate": 0.014084507042253521
+    },
+    "phenomenon:request_decoy": {
+      "n": 141,
+      "exact_match": 0.8581560283687943,
+      "strict_f1": 0.5199999999999999,
+      "invalid_rate": 0.0
+    },
+    "phenomenon:typo": {
+      "n": 117,
+      "exact_match": 0.6410256410256411,
+      "strict_f1": 0.6854838709677419,
+      "invalid_rate": 0.008547008547008548
+    },
+    "source:llm_hard": {
+      "n": 500,
+      "exact_match": 0.764,
+      "strict_f1": 0.761467889908257,
+      "invalid_rate": 0.0
+    },
+    "source:llm_natural": {
+      "n": 500,
+      "exact_match": 0.8,
+      "strict_f1": 0.7745358090185677,
+      "invalid_rate": 0.0
+    },
+    "source:programmatic": {
+      "n": 1000,
+      "exact_match": 0.721,
+      "strict_f1": 0.7165005537098561,
+      "invalid_rate": 0.002
+    }
+  },
+  "false_event_rate_by_decoy": {
+    "request_decoy": {
+      "n": 129,
+      "false_event_rate": 0.12403100775193798
+    },
+    "plan_decoy": {
+      "n": 125,
+      "false_event_rate": 0.12
+    },
+    "question_decoy": {
+      "n": 130,
+      "false_event_rate": 0.046153846153846156
+    },
+    "conditional_decoy": {
+      "n": 85,
+      "false_event_rate": 0.047058823529411764
+    },
+    "negation_decoy": {
+      "n": 59,
+      "false_event_rate": 0.1694915254237288
+    },
+    "failed_delivery_decoy": {
+      "n": 94,
+      "false_event_rate": 0.46808510638297873
+    },
+    "habitual_decoy": {
+      "n": 58,
+      "false_event_rate": 0.27586206896551724
+    },
+    "chitchat": {
+      "n": 194,
+      "false_event_rate": 0.02577319587628866
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "n_clusters": 1031,
+    "seed": 0,
+    "ci95": {
+      "exact_match": {
+        "lo": 0.6980269365810841,
+        "hi": 0.8002099281760299
+      },
+      "strict_f1": {
+        "lo": 0.6792345773533,
+        "hi": 0.7932300511100664
+      },
+      "label_only_macro_f1": {
+        "lo": 0.7826976298324677,
+        "hi": 0.8845636598660491
+      },
+      "false_event_rate": {
+        "lo": 0.08033098315707012,
+        "hi": 0.19578210678210675
+      }
+    }
+  },
+  "system": "distil_mt5"
+}

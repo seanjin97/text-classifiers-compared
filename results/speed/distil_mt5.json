@@ -1,0 +1,21 @@
+{
+  "system": "distil_mt5",
+  "n_messages": 2000,
+  "n_latency_messages": 200,
+  "warmup_calls": 50,
+  "latency_batch1_ms": {
+    "p50": 75.7721029995082,
+    "p95": 241.2918267500116,
+    "p99": 295.11288402998593,
+    "mean": 94.53925626500677
+  },
+  "throughput_batched_msgs_per_s": 55.16867599583602,
+  "batched_wall_seconds": 36.252456016,
+  "cpu_seconds_per_1k_messages": 71.8571007285,
+  "training_seconds": 1772.100965648,
+  "model_size_bytes": 301557584,
+  "cpu": {
+    "nproc": 4,
+    "model_name": "Intel(R) Xeon(R) Processor"
+  }
+}
