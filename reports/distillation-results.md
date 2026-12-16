@@ -132,7 +132,7 @@ There is also a one-off teacher cost: about 3,900 Sonnet-labelled messages, roug
 ## 5. Caveats specific to distillation
 
 1. **How the transfer text was made.** It is LLM-written, and several generator agents built it from clause banks they wrote themselves (Python scripts that combine 100–200 hand-written templates), rather than writing each line freehand. Real unlabelled traffic would be more varied, and probably easier to learn from per message.
-2. **Same family.** Sonnet wrote the transfer text and labelled it, and it also wrote two test slices. The programmatic slice (+0.09) is the clean read of the gain.
+2. **Same family.** Sonnet wrote the transfer text, labelled it and directly wrote half the test messages. The programmatic slice (+0.09) checks transfer to another generation method. See the [Sonnet and Luna comparison by generator](benchmark-results.md#sonnet-vs-luna-by-generator) for the remaining limitations.
 3. **One seed, untuned.** Each student was trained once, with one seed and fixed hyperparameters. Run-to-run variance is not measured, and more epochs, a larger transfer set or a bigger student would probably help.
 4. **Cascade measured offline.** The cascade reuses Sonnet's batched test predictions. A live cascade adds a second network call to the routed messages' latency.
 5. **mt5 speed is CPU, unoptimised.** It is fp32 PyTorch with greedy decoding. ONNX or int8 quantisation would probably cut latency by 2–4× (not measured).

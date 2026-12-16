@@ -35,7 +35,7 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 1. Literature review (done)
 2. Custom synthetic benchmark specified (ADRs 0004–0007) and generated: 10,000 messages (done)
-3. Classical baselines and Sonnet 5.5 run and analysed (done; see `reports/benchmark-results.md`)
+3. [Sonnet 5.5 vs GPT-6 Luna by generator](reports/benchmark-results.md#sonnet-vs-luna-by-generator) — 97.65% vs 89.55% exact match on 2,000 synthetic messages. Both scored higher than rules (56.75%).
 4. Distilled small model and Sonnet fallback (done; [distillation report](reports/distillation-results.md)): `distil_mt5` 0.751 on CPU, 0.847 with 17% sent to Sonnet
 5. Next — Validate direct inference on real chats and measure API cost and latency.
 6. Future — Build per-chat timelines with links to the source messages.

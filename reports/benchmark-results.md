@@ -8,7 +8,8 @@ Status: first full run plus the [distillation experiment](distillation-results.m
 
 **Short answer.**
 
-- **Accuracy:** Sonnet 5.5 zero-shot, with no training data, gets **0.977 exact match** across 2,000 held-out test messages. The best classical system gets **0.568**, and that is the hand-written rules, not the trained classifier.
+- **Full extraction** — Sonnet 5.5 matched 1,953/2,000 messages (97.65%), GPT-6 Luna matched 1,791 (89.55%) and rules matched 1,135 (56.75%). Exact match requires every event label and location, including repeats.
+- **[Generator bias check](#sonnet-vs-luna-by-generator)** — Luna had no role in generating the test set. Sonnet led on both halves, with a smaller lead on Sonnet-written messages (+6.30 points) than on seeded templates (+9.90). Independent human-labelled chats are still needed.
 - **Speed and cost:** the classical systems are about **1,000–10,000× faster per message** and cost nearly nothing to run.
 - **The main finding about the trained classifier:** TF-IDF + logistic regression + CRF scores 0.83 when it is tested on phrasings it saw in training. On new phrasings it drops to 0.32. Its biggest weakness is that it tags requests and plans as events: on decoy messages it outputs a false event about half the time (false-event rate 0.51). Sonnet's false-event rate is 0.003.
 - **[Distillation](distillation-results.md)** a CPU mt5-small model trained on Sonnet-labelled messages reaches **0.751** exact match at about 76 ms per message, with no API cost. That is +0.106 over the same model without Sonnet labels and +0.18 over the rules. Sending its least-confident 17% of messages to Sonnet gives **0.847**, and sending 30% gives 0.895, which is GPT-6 Luna's level.
@@ -35,6 +36,7 @@ Status: first full run plus the [distillation experiment](distillation-results.m
 | `tfidf_crf` | Clause-level TF-IDF (word 1–2 + char_wb 3–5), one-vs-rest logistic regression with per-label thresholds tuned on dev, plus a BIO CRF location tagger (sklearn-crfsuite) | 8.7 s on 12,031 clauses |
 | `tfidf_crf_t05` | Same, but every threshold fixed at 0.5 (sensitivity ablation) | same |
 | `sonnet55_zeroshot` | Sonnet 5.5, zero-shot prompt (`src/llm/prompt.md`), blinded inputs (id + text), batches of 250. The model quotes each location verbatim and the quote is resolved to offsets (`src/llm/resolve.py`) | none |
+| `gpt6_luna_codex` | GPT-6 Luna, low effort, blinded ID and text batches of 50, 100 or 250. Same guide and quote resolver as Sonnet. | none |
 
 **Metrics (ADR 0007)**
 
@@ -82,7 +84,21 @@ None of the CIs include zero.
 | sonnet55_zeroshot | 0.996 | 0.948 | 0.966 |
 | gpt6_luna_codex | 0.897 | 0.862 | 0.926 |
 
-Sonnet scores highest on the programmatic slice (0.996). That slice was not written by an LLM, so the LLM-vs-LLM bias in §6 cannot explain its lead. Luna is from another model family and played no part in writing the test data. It also ranks far above both classical systems on every slice. That suggests the LLM-versus-classical gap is not an artefact of Sonnet grading Sonnet-written text. The Sonnet−Luna gap (+0.08) is the part that same-family bias could inflate, so read it with more caution.
+#### Sonnet vs Luna by generator
+
+Matched [Sonnet predictions](../results/predictions/sonnet55_zeroshot.jsonl) and [Luna predictions](../results/predictions/gpt6_luna_codex.jsonl) by message ID against the same frozen gold labels. Each “only” column counts messages where exactly one model got the complete event set right.
+
+| Source | Messages | Sonnet 5.5 | GPT-6 Luna | Sonnet lead (points) | Sonnet only | Luna only |
+|---|---:|---:|---:|---:|---:|---:|
+| Seeded templates | 1,000 | 99.60% | 89.70% | +9.90 | 102 | 3 |
+| Sonnet-written natural chat | 500 | 94.80% | 86.20% | +8.60 | 49 | 6 |
+| Sonnet-written hard contrasts | 500 | 96.60% | 92.60% | +4.00 | 20 | 0 |
+| **Sonnet-written subtotal** | **1,000** | **95.70%** | **89.40%** | **+6.30** | **69** | **6** |
+| **All messages** | **2,000** | **97.65%** | **89.55%** | **+8.10** | **171** | **9** |
+
+The [overall paired 95% interval](../results/metrics/compare_sonnet55_zeroshot_vs_gpt6_luna_codex.json) is +5.91 to +10.26 percentage points. It describes the performance gap on this benchmark. It cannot quantify generator bias.
+
+Sonnet’s lead was 3.60 points smaller on the messages its family wrote. The two halves differ in difficulty, language and label mix. Both are synthetic, and [Sonnet agents also helped build the template generator](../docs/adr/0004-synthetic-benchmark-data.md). Neither half provides an independent human reference.
 
 ### 3.3 By phenomenon (exact match, selected)
 
@@ -200,11 +216,9 @@ At 100,000 messages a day, Sonnet costs roughly **$40–230 a day**, depending o
 
 ## 6. Caveats
 
-1. **Synthetic data only.** There is no real chat data. Real driver messages will be messier: voice-to-text output, photo captions, long threads. Absolute numbers will move. The rankings and the size of the gaps are the robust result.
-2. **Possible LLM self-preference.** Sonnet wrote two of the three test slices and then classified them. Mitigations:
-   - A separate generator agent wrote those slices, and the classifier got blinded inputs.
-   - The third slice is programmatic, and Sonnet's best score is on that slice (0.996 vs 0.948 / 0.966).
-   - The other agent's comparator (GPT-6 Luna, separate model family) lands in the same place: 0.895 exact match, far above classical. Its distance from Sonnet (−0.08) is the upper bound on what self-preference could explain.
+1. **Synthetic data only.** Accuracy and model rankings may change on real driver conversations.
+2. **Possible generator bias.** Separate agents generated and classified the messages. Both classifiers received blinded inputs. The shared scorer compared predictions with frozen labels. Shared writing and labelling conventions could still favour Sonnet. Prompts, reasoning settings and batch sizes also differed.
+   - Validate both models on the same anonymised driver chats. Have independent human reviewers label and adjudicate them before seeing either model’s output. Freeze prompts and report paired differences grouped by chat.
 3. **The classical baselines are honest but not maximal.** Stronger classical options were not run:
    - fine-tuning a small transformer (ADR 0002, deferred)
    - training on a mix of programmatic and LLM-written messages
