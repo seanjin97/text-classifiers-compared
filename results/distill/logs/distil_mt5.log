@@ -1,4 +1,6 @@
 [02:04:43] train=11009 dev=890 vocab 250112 -> 26552; params=71.3M
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run_loss += float(loss); nb += 1; step += 1
 [02:05:19] ep 1 step 50/2756 loss 22.0600 lr 1.86e-04 s/step 0.697 elapsed 40s
 [02:05:48] ep 1 step 100/2756 loss 16.0359 lr 3.69e-04 s/step 0.585 elapsed 69s
 [02:06:21] ep 1 step 150/2756 loss 11.7081 lr 4.98e-04 s/step 0.646 elapsed 102s
@@ -13,6 +15,7 @@
 [02:10:57] ep 1 step 600/2756 loss 3.3937 lr 4.12e-04 s/step 0.579 elapsed 378s
 [02:11:29] ep 1 step 650/2756 loss 3.1650 lr 4.02e-04 s/step 0.633 elapsed 410s
 [02:12:01] epoch 1 done: train loss 3.0064 dev exact 0.6326 dev invalid 0.0079 elapsed 443s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.82it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.81it/s]
 [02:12:01] saved best (epoch 1) -> models/distil_mt5
 [02:12:07] ep 2 step 700/2756 loss 0.3039 lr 3.93e-04 s/step 0.574 elapsed 449s
 [02:12:38] ep 2 step 750/2756 loss 0.3429 lr 3.83e-04 s/step 0.620 elapsed 480s
@@ -29,6 +32,7 @@
 [02:18:27] ep 2 step 1300/2756 loss 0.2971 lr 2.78e-04 s/step 0.645 elapsed 828s
 [02:18:54] ep 2 step 1350/2756 loss 0.2927 lr 2.68e-04 s/step 0.550 elapsed 855s
 [02:19:23] epoch 2 done: train loss 0.2904 dev exact 0.7697 dev invalid 0.0056 elapsed 885s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.52it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.52it/s]
 [02:19:24] saved best (epoch 2) -> models/distil_mt5
 [02:19:37] ep 3 step 1400/2756 loss 0.2590 lr 2.59e-04 s/step 0.604 elapsed 898s
 [02:20:04] ep 3 step 1450/2756 loss 0.2519 lr 2.49e-04 s/step 0.530 elapsed 925s
@@ -38,3 +42,30 @@
 [02:22:04] ep 3 step 1650/2756 loss 0.2366 lr 2.11e-04 s/step 0.620 elapsed 1046s
 [02:22:37] ep 3 step 1700/2756 loss 0.2358 lr 2.02e-04 s/step 0.653 elapsed 1078s
 [02:23:12] ep 3 step 1750/2756 loss 0.2353 lr 1.92e-04 s/step 0.705 elapsed 1114s
+[02:23:43] ep 3 step 1800/2756 loss 0.2335 lr 1.83e-04 s/step 0.610 elapsed 1144s
+[02:24:16] ep 3 step 1850/2756 loss 0.2325 lr 1.73e-04 s/step 0.670 elapsed 1178s
+[02:24:48] ep 3 step 1900/2756 loss 0.2316 lr 1.63e-04 s/step 0.638 elapsed 1209s
+[02:25:19] ep 3 step 1950/2756 loss 0.2301 lr 1.54e-04 s/step 0.612 elapsed 1240s
+[02:25:51] ep 3 step 2000/2756 loss 0.2293 lr 1.44e-04 s/step 0.646 elapsed 1272s
+[02:26:24] ep 3 step 2050/2756 loss 0.2284 lr 1.35e-04 s/step 0.662 elapsed 1305s
+[02:26:46] epoch 3 done: train loss 0.2277 dev exact 0.8213 dev invalid 0.0079 elapsed 1327s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.94it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.93it/s]
+[02:26:46] saved best (epoch 3) -> models/distil_mt5
+[02:27:09] ep 4 step 2100/2756 loss 0.2053 lr 1.25e-04 s/step 0.632 elapsed 1350s
+[02:27:37] ep 4 step 2150/2756 loss 0.2015 lr 1.16e-04 s/step 0.561 elapsed 1378s
+[02:28:07] ep 4 step 2200/2756 loss 0.2025 lr 1.06e-04 s/step 0.613 elapsed 1409s
+[02:28:44] ep 4 step 2250/2756 loss 0.2031 lr 9.66e-05 s/step 0.725 elapsed 1445s
+[02:29:13] ep 4 step 2300/2756 loss 0.1998 lr 8.71e-05 s/step 0.582 elapsed 1474s
+[02:29:43] ep 4 step 2350/2756 loss 0.1992 lr 7.75e-05 s/step 0.601 elapsed 1504s
+[02:30:15] ep 4 step 2400/2756 loss 0.1995 lr 6.80e-05 s/step 0.639 elapsed 1536s
+[02:30:44] ep 4 step 2450/2756 loss 0.1978 lr 5.84e-05 s/step 0.582 elapsed 1565s
+[02:31:15] ep 4 step 2500/2756 loss 0.1969 lr 4.89e-05 s/step 0.625 elapsed 1596s
+[02:31:49] ep 4 step 2550/2756 loss 0.1970 lr 3.93e-05 s/step 0.675 elapsed 1630s
+[02:32:19] ep 4 step 2600/2756 loss 0.1967 lr 2.98e-05 s/step 0.609 elapsed 1661s
+[02:32:50] ep 4 step 2650/2756 loss 0.1962 lr 2.02e-05 s/step 0.617 elapsed 1691s
+[02:33:22] ep 4 step 2700/2756 loss 0.1972 lr 1.07e-05 s/step 0.636 elapsed 1723s
+[02:33:53] ep 4 step 2750/2756 loss 0.1970 lr 1.15e-06 s/step 0.620 elapsed 1754s
+[02:34:10] epoch 4 done: train loss 0.1969 dev exact 0.8270 dev invalid 0.0056 elapsed 1772s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.20it/s]
+[02:34:11] saved best (epoch 4) -> models/distil_mt5
+[02:34:11] done in 1772s: {"training_seconds": 1772.100965648, "epochs_run": 4, "best_epoch": 4, "best_dev_exact": 0.8269662921348314, "steps": 2756, "mean_s_per_step": 0.6230734764401236, "vocab_kept": 26552, "n_train": 11009, "n_dev": 890, "time_cap_hit": false}
