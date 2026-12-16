@@ -15,3 +15,26 @@
 [02:12:01] epoch 1 done: train loss 3.0064 dev exact 0.6326 dev invalid 0.0079 elapsed 443s
 [02:12:01] saved best (epoch 1) -> models/distil_mt5
 [02:12:07] ep 2 step 700/2756 loss 0.3039 lr 3.93e-04 s/step 0.574 elapsed 449s
+[02:12:38] ep 2 step 750/2756 loss 0.3429 lr 3.83e-04 s/step 0.620 elapsed 480s
+[02:13:10] ep 2 step 800/2756 loss 0.3444 lr 3.73e-04 s/step 0.628 elapsed 511s
+[02:13:44] ep 2 step 850/2756 loss 0.3422 lr 3.64e-04 s/step 0.679 elapsed 545s
+[02:14:18] ep 2 step 900/2756 loss 0.3355 lr 3.54e-04 s/step 0.690 elapsed 579s
+[02:14:46] ep 2 step 950/2756 loss 0.3247 lr 3.45e-04 s/step 0.558 elapsed 607s
+[02:15:14] ep 2 step 1000/2756 loss 0.3181 lr 3.35e-04 s/step 0.567 elapsed 636s
+[02:15:45] ep 2 step 1050/2756 loss 0.3138 lr 3.26e-04 s/step 0.611 elapsed 666s
+[02:16:19] ep 2 step 1100/2756 loss 0.3088 lr 3.16e-04 s/step 0.684 elapsed 700s
+[02:16:56] ep 2 step 1150/2756 loss 0.3077 lr 3.07e-04 s/step 0.742 elapsed 738s
+[02:17:26] ep 2 step 1200/2756 loss 0.3044 lr 2.97e-04 s/step 0.600 elapsed 768s
+[02:17:54] ep 2 step 1250/2756 loss 0.3000 lr 2.88e-04 s/step 0.562 elapsed 796s
+[02:18:27] ep 2 step 1300/2756 loss 0.2971 lr 2.78e-04 s/step 0.645 elapsed 828s
+[02:18:54] ep 2 step 1350/2756 loss 0.2927 lr 2.68e-04 s/step 0.550 elapsed 855s
+[02:19:23] epoch 2 done: train loss 0.2904 dev exact 0.7697 dev invalid 0.0056 elapsed 885s
+[02:19:24] saved best (epoch 2) -> models/distil_mt5
+[02:19:37] ep 3 step 1400/2756 loss 0.2590 lr 2.59e-04 s/step 0.604 elapsed 898s
+[02:20:04] ep 3 step 1450/2756 loss 0.2519 lr 2.49e-04 s/step 0.530 elapsed 925s
+[02:20:36] ep 3 step 1500/2756 loss 0.2435 lr 2.40e-04 s/step 0.647 elapsed 957s
+[02:21:05] ep 3 step 1550/2756 loss 0.2400 lr 2.30e-04 s/step 0.576 elapsed 986s
+[02:21:33] ep 3 step 1600/2756 loss 0.2368 lr 2.21e-04 s/step 0.571 elapsed 1015s
+[02:22:04] ep 3 step 1650/2756 loss 0.2366 lr 2.11e-04 s/step 0.620 elapsed 1046s
+[02:22:37] ep 3 step 1700/2756 loss 0.2358 lr 2.02e-04 s/step 0.653 elapsed 1078s
+[02:23:12] ep 3 step 1750/2756 loss 0.2353 lr 1.92e-04 s/step 0.705 elapsed 1114s
