@@ -13,3 +13,5 @@
 [01:48:01] ep 2 step 500/1876 loss 0.3977 lr 3.86e-04 s/step 0.784 elapsed 315s
 [01:48:29] ep 2 step 550/1876 loss 0.3689 lr 3.72e-04 s/step 0.566 elapsed 344s
 [01:49:00] ep 2 step 600/1876 loss 0.3587 lr 3.58e-04 s/step 0.603 elapsed 374s
+[01:49:31] ep 2 step 650/1876 loss 0.3530 lr 3.44e-04 s/step 0.624 elapsed 405s
+[01:50:03] ep 2 step 700/1876 loss 0.3479 lr 3.30e-04 s/step 0.652 elapsed 438s
