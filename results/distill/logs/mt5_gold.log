@@ -1,0 +1,2 @@
+[00:55:05] train=7500 dev=500 vocab 250112 -> 24447; params=69.1M
+[00:55:33] ep 1 step 50/1876 loss 19.8258 lr 2.74e-04 s/step 0.553 elapsed 54s
