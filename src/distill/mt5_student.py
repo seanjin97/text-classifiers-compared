@@ -233,7 +233,7 @@ def train(train_paths, dev_paths, model_dir, epochs=4, bs=16, lr=5e-4, seed=0, t
     steps_per_epoch = math.ceil(len(data) / bs)
     total = steps_per_epoch * epochs if max_steps is None else max_steps
     warm = max(1, int(0.05 * total))
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01, fused=True)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (total - s) / max(1, total - warm)))
     best, best_ep, step, stopped = -1.0, -1, 0, False
@@ -292,7 +292,7 @@ def bench(train_paths, prune=True, steps=12, bs=16):
     if prune:
         model = prune_model(model, keep)
     data = prepare(tok, tr, idmap)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-4, fused=True)
     model.train()
     ts = []
     for ids in make_batches(data, bs, rng)[:steps]:
