@@ -2,7 +2,9 @@
 
 Target string: events in order as `LABEL @ <verbatim location quote>` (or `LABEL @ -` for a null location),
 joined by ` ; `; `NONE` for no events.  Predictions are parsed back and quotes resolved to offsets with the
-teacher resolver (`src.llm.resolve.resolve_events`, left-to-right cursor).  Unparseable output / unknown label
+teacher resolver (`src.llm.resolve.resolve_events`, left-to-right cursor).
+Input pieces missing from the pruned vocabulary are spelled out as single-character pieces (Codec), not mapped to
+unk; training randomly spells out 15% of multi-char pieces so the model learns to copy character by character.  Unparseable output / unknown label
 -> valid=false.  Confidence = mean token log-probability of the generated sequence (incl. EOS).
 
 Vocabulary pruning (speed): keep ids of pieces seen in tokenised train/dev texts+targets, special tokens,
@@ -36,7 +38,8 @@ from src.eval.score import message_stats  # noqa: E402
 from src.llm.resolve import resolve_events  # noqa: E402
 
 BASE = "google/mt5-small"
-MAX_SRC, MAX_TGT, MAX_NEW = 128, 96, 64
+MAX_SRC, MAX_TGT, MAX_NEW = 160, 128, 64
+SPLIT_PROB = 0.15
 PAD, EOS, UNK = 0, 1, 2
 SEP = " ; "
 TIME_CAP_S = 50 * 60
@@ -110,6 +113,73 @@ class IdMap:
         return self.new2old[np.asarray(ids)].tolist()
 
 
+class Codec:
+    """text <-> pruned ids.  Pieces missing from the pruned vocabulary are NOT mapped to unk: they are spelled
+    out with their single-character pieces (so unseen words stay readable/copyable).  During training, kept
+    multi-character pieces are also randomly spelled out (split_prob) so the model learns to copy char by char."""
+
+    def __init__(self, tok, idmap):
+        self.tok, self.idmap = tok, idmap
+        self.vocab = tok.get_vocab()
+        self.kept = np.zeros(idmap.old2new.shape[0], dtype=bool)
+        self.kept[idmap.keep] = True
+        self._piece = {}
+        self._chars = {}
+
+    def piece(self, i):
+        if i not in self._piece:
+            self._piece[i] = self.tok.convert_ids_to_tokens(int(i))
+        return self._piece[i]
+
+    def _char_ids(self, c, first_prefixed):
+        key = (c, first_prefixed)
+        if key not in self._chars:
+            cand = ("\u2581" + c) if first_prefixed else c
+            out = None
+            if cand in self.vocab and self.kept[self.vocab[cand]]:
+                out = [self.vocab[cand]]
+            elif first_prefixed and "\u2581" in self.vocab and c in self.vocab:
+                out = [self.vocab["\u2581"], self.vocab[c]]
+            elif c in self.vocab and self.kept[self.vocab[c]]:
+                out = [self.vocab[c]]
+            else:  # byte fallback
+                bs = [self.vocab.get("<0x%02X>" % b) for b in c.encode("utf-8")]
+                out = bs if all(b is not None for b in bs) else [UNK]
+            self._chars[key] = out
+        return self._chars[key]
+
+    def spell(self, i):
+        piece = self.piece(i)
+        core = piece.lstrip("\u2581")
+        pre = piece.startswith("\u2581")
+        if not core:
+            return [i]
+        out = []
+        for k, c in enumerate(core):
+            out += self._char_ids(c, pre and k == 0)
+        return out
+
+    def encode(self, texts, max_len, split_prob=0.0, rng=None, shared=None):
+        """`shared`: optional per-text dicts memoising which piece ids are spelled out, so the source and the
+        target of one training example spell the same pieces the same way (target stays a copy of the source)."""
+        res = []
+        for n, ids in enumerate(self.tok(list(texts), add_special_tokens=True)["input_ids"]):
+            out = []
+            memo = shared[n] if shared is not None else {}
+            for i in ids:
+                if i == EOS:
+                    continue
+                core_len = len(self.piece(i).lstrip("\u2581"))
+                if split_prob and core_len > 1 and i not in memo:
+                    memo[i] = rng.random() < split_prob
+                if i >= len(self.kept) or not self.kept[i] or (split_prob and core_len > 1 and memo[i]):
+                    out += self.spell(i) if i < len(self.kept) else [UNK]
+                else:
+                    out.append(i)
+            res.append(self.idmap.enc(out[:max_len - 1]) + [EOS])
+        return res
+
+
 def prune_model(model, keep_ids):
     keep = torch.tensor(keep_ids)
     d = model.config.d_model
@@ -156,9 +226,10 @@ def collate(examples, ids):
 
 
 @torch.inference_mode()
-def generate(model, idmap, tok, texts, batch_size=32):
+def generate(model, codec, texts, batch_size=32):
     """Greedy decode. Returns list of (output_string, mean_logprob) in input order."""
-    enc = [idmap.enc(x[:MAX_SRC]) for x in tok(list(texts), add_special_tokens=True)["input_ids"]]
+    idmap, tok = codec.idmap, codec.tok
+    enc = codec.encode(texts, MAX_SRC)
     order = sorted(range(len(texts)), key=lambda i: len(enc[i]))
     res = [None] * len(texts)
     for b in range(0, len(order), batch_size):
@@ -178,8 +249,8 @@ def generate(model, idmap, tok, texts, batch_size=32):
     return res
 
 
-def predict_records(model, idmap, tok, recs, batch_size=32):
-    outs = generate(model, idmap, tok, [r["text"] for r in recs], batch_size)
+def predict_records(model, codec, recs, batch_size=32):
+    outs = generate(model, codec, [r["text"] for r in recs], batch_size)
     preds = []
     for r, (s, conf) in zip(recs, outs):
         events, valid = decode_events(r["text"], s)
@@ -187,8 +258,8 @@ def predict_records(model, idmap, tok, recs, batch_size=32):
     return preds
 
 
-def exact_match(model, idmap, tok, recs, batch_size=64):
-    preds = predict_records(model, idmap, tok, recs, batch_size)
+def exact_match(model, codec, recs, batch_size=64):
+    preds = predict_records(model, codec, recs, batch_size)
     return float(np.mean([message_stats(r, p)["exact"] for r, p in zip(recs, preds)])), \
         float(np.mean([not p["valid"] for p in preds]))
 
@@ -206,9 +277,10 @@ def log_to(path):
     return log
 
 
-def prepare(tok, recs, idmap):
-    srcs = [idmap.enc(x[:MAX_SRC]) for x in tok([r["text"] for r in recs])["input_ids"]]
-    tgts = [idmap.enc(x[:MAX_TGT]) for x in tok([target_string(r) for r in recs])["input_ids"]]
+def prepare(codec, recs, split_prob=0.0, rng=None):
+    shared = [{} for _ in recs]
+    srcs = codec.encode([r["text"] for r in recs], MAX_SRC, split_prob, rng, shared)
+    tgts = codec.encode([target_string(r) for r in recs], MAX_TGT, split_prob, rng, shared)
     return list(zip(srcs, tgts))
 
 
@@ -229,8 +301,9 @@ def train(train_paths, dev_paths, model_dir, epochs=4, bs=16, lr=5e-4, seed=0, t
     idmap = IdMap(keep, max(full_size, full))
     if prune:
         model = prune_model(model, keep)
+    codec = Codec(tok, idmap)
     log(f"train={len(tr)} dev={len(dv)} vocab {full_size} -> {len(keep)}; params={sum(p.numel() for p in model.parameters())/1e6:.1f}M")
-    data = prepare(tok, tr, idmap)
+    data = prepare(codec, tr, SPLIT_PROB, rng)
     steps_per_epoch = math.ceil(len(data) / bs)
     total = steps_per_epoch * epochs if max_steps is None else max_steps
     warm = max(1, int(0.05 * total))
@@ -243,6 +316,8 @@ def train(train_paths, dev_paths, model_dir, epochs=4, bs=16, lr=5e-4, seed=0, t
     for ep in range(1, epochs + 1):
         model.train()
         run_loss, nb = 0.0, 0
+        if ep > 1:
+            data = prepare(codec, tr, SPLIT_PROB, rng)  # fresh random piece-spelling each epoch
         for ids in make_batches(data, bs, rng):
             t0 = time.perf_counter()
             src, att, lab = collate(data, ids)
@@ -260,7 +335,7 @@ def train(train_paths, dev_paths, model_dir, epochs=4, bs=16, lr=5e-4, seed=0, t
             if max_steps is not None and step >= max_steps:
                 stopped = True; break
         model.eval()
-        em, inv = exact_match(model, idmap, tok, dv)
+        em, inv = exact_match(model, codec, dv)
         log(f"epoch {ep} done: train loss {run_loss/max(nb,1):.4f} dev exact {em:.4f} dev invalid {inv:.4f} "
             f"elapsed {time.perf_counter()-t_start:.0f}s")
         if em > best:
@@ -292,7 +367,7 @@ def bench(train_paths, prune=True, steps=12, bs=16):
     idmap = IdMap(keep, max(full_size, len(tok)))
     if prune:
         model = prune_model(model, keep)
-    data = prepare(tok, tr, idmap)
+    data = prepare(Codec(tok, idmap), tr, SPLIT_PROB, rng)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4, fused=True)
     model.train()
     ts = []
@@ -316,13 +391,14 @@ class Predictor:
         with open(os.path.join(model_dir, "keep_ids.json")) as f:
             k = json.load(f)
         self.idmap = IdMap(k["keep_ids"], k["full_size"])
+        self.codec = Codec(self.tok, self.idmap)
 
     def model_paths(self):
         return [self.model_dir]
 
     def predict_full(self, texts, batch_size=None):
         recs = [{"id": str(i), "text": t} for i, t in enumerate(texts)]
-        return predict_records(self.model, self.idmap, self.tok, recs, batch_size or self.batch_size)
+        return predict_records(self.model, self.codec, recs, batch_size or self.batch_size)
 
     def predict_batch(self, texts):
         return [p["events"] for p in self.predict_full(texts)]
@@ -357,7 +433,7 @@ def main(argv=None):
     else:
         rows = read_many(a.test)
         pr = Predictor(a.model_dir, a.batch_size)
-        preds = predict_records(pr.model, pr.idmap, pr.tok, rows, a.batch_size)
+        preds = predict_records(pr.model, pr.codec, rows, a.batch_size)
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         with open(a.out, "w", encoding="utf-8") as f:
             for q in preds:
