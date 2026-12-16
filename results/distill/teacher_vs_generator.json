@@ -1,0 +1,66 @@
+{
+  "n_transfer": 3899,
+  "n_resolved": 3899,
+  "n_dropped_invalid_or_missing": 0,
+  "resolver_counts": {
+    "missing": 0,
+    "bad_label": 0,
+    "unresolved_quote": 0,
+    "valid": 3899
+  },
+  "kept": {
+    "train": 3509,
+    "dev": 390
+  },
+  "teacher_label_distribution": {
+    "PICKED_UP": 734,
+    "DROPPED_OFF": 882,
+    "RETURNED_CANCELLED": 585,
+    "NOT_PICKED_UP_NO_SHOW": 515,
+    "MISSING_NOT_FOUND": 487
+  },
+  "events_with_whole_message_clause": 1081,
+  "unparseable_lines": 0,
+  "raw_lines": 3899,
+  "note": "teacher labels scored against generator labels (gold) over messages the resolver accepted; teacher/label noise estimate, a lower bound",
+  "teacher_vs_generator": {
+    "n_messages": 3899,
+    "exact_match": 0.9010002564760194,
+    "exact_match_event_bearing": 0.8534814181973516,
+    "event_strict": {
+      "precision": 0.9169528566968467,
+      "recall": 0.8948811700182815,
+      "f1": 0.9057825751734773,
+      "tp": 2937,
+      "fp": 266,
+      "fn": 345
+    },
+    "event_lenient": {
+      "precision": 0.940680611926319,
+      "recall": 0.9180377818403412,
+      "f1": 0.9292212798766384,
+      "tp": 3013,
+      "fp": 190,
+      "fn": 269
+    },
+    "event_label_only": {
+      "precision": 0.98033093974399,
+      "recall": 0.9567336989640464,
+      "f1": 0.9683885890516577,
+      "tp": 3140,
+      "fp": 63,
+      "fn": 142
+    },
+    "location_span": {
+      "precision": 0.9140365448504983,
+      "recall": 0.9334181509754029,
+      "f1": 0.9236256819135543,
+      "tp": 2201,
+      "fp": 207,
+      "fn": 157
+    },
+    "false_event_rate": 0.027599486521181,
+    "n_gold_empty": 1558,
+    "macro_f1_label_only": 0.968817625139824
+  }
+}
