@@ -41,6 +41,30 @@ Status: first full run, 2026-12-16. All numbers below can be reproduced from fil
 - *No-show recall.*
 - *Confidence intervals:* 95% bootstrap CIs, resampled by template / contrast group so that near-duplicate messages do not narrow them.
 
+### 2.1 LLM inference configurations (as run)
+
+Neither LLM was called through its provider API. Each ran as a coding-agent subagent, so the harness, not this project, controlled most sampling settings. Cells marked *not recorded* are settings that were not set explicitly and not logged. Treat them as unknown, not as API defaults.
+
+| Setting | Sonnet 5.5 (`sonnet55_zeroshot`, Claude Code) | GPT-6 Luna (`gpt6_luna_codex`, Codex) |
+|---|---|---|
+| Model | `claude-sonnet-5-5`, via Claude Code subagents with `model: sonnet`. The ID was confirmed from API error messages in the same session. | `gpt-6-luna` (Codex agents) |
+| Thinking / reasoning mode | Not set; Claude Code harness default, not recorded. Sonnet 5.5's API default is adaptive thinking, but the harness may override it. | Not recorded beyond "low effort" |
+| Effort level | Not set (the Agent tool's `effort` was omitted, so the agent ran at its usual effort); value not recorded | **low** (explicit) |
+| Temperature / top-p | Not settable: Sonnet 5.5 rejects non-default sampling values | Not recorded |
+| Max output tokens | Harness default, not recorded | Not recorded |
+| Prompt | `src/llm/prompt.md` plus the labelling guide, zero-shot, no examples beyond the guide's own rows | Pilot prompt in `comparators/pilot/README.md` plus the same guide, zero-shot |
+| Inputs | Blinded id + text | Blinded id + text |
+| Messages per agent | 250 (8 fresh agents, 2 waves of 4) | Mostly 250; failed agents were retried at 50 or 100. Waves of up to 6. |
+| Context | Fresh subagent with no inherited conversation | Fresh agent with no inherited conversation |
+| Tools available | Full Claude Code tool set. Instructed not to classify with code; some agents used Python only to serialise or check quotes. | Codex tool set, same instruction |
+| Output | One JSONL line per message with verbatim location quotes, resolved by `src/llm/resolve.py` | Same format, resolved by `comparators/codex.py` |
+| Fallbacks / retries | No automatic model fallback configured | Failed batches re-run on smaller sizes; instructions "varied slightly in formatting and timing requests" (Codex notes) |
+| Single-message probes | 5 fresh agents, one message each | 5 fresh agents |
+
+**Implications**
+- The Sonnet−Luna gap (+0.081) compares two agent setups, not two models under matched settings. Effort, thinking, batch size and harness all differ.
+- Neither row is a production configuration. For a controlled comparison, rerun both through their APIs with explicit thinking, effort and `max_tokens`, one message or a fixed batch per call, and log the request bodies. For Sonnet 5.5 that means `thinking`, `output_config.effort` and structured outputs.
+
 ## 3. Accuracy
 
 ### 3.1 Overall (2,000 test messages)
