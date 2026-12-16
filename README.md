@@ -6,6 +6,8 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 
 ## Start here
 
+- [Acronym map](docs/acronym-map.md) — pp, F1, FER, p95, model names and courier shorthand.
+
 **First milestone** — Label each message with one Sonnet 5.5 call, without additional training. Evaluate Luna on the same inputs. The [roadmap](docs/implementation.md) leads from validated events to a future timeline for each chat.
 
 - [Run the Sonnet JSON worker](docs/sonnet-worker.md) locally or on Cloud Run.

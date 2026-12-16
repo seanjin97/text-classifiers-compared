@@ -1,5 +1,7 @@
 # Roadmap · from chat messages to event timelines
 
+[Acronym map](acronym-map.md) · Metrics, models and courier shorthand
+
 **Start with one frontier LLM call per message.** Use the existing Sonnet 5.5 worker to label events without task-specific training. Evaluate GPT-6 Luna as an alternative on the same messages. The eventual product is a timeline for each chat.
 
 ## Why start here

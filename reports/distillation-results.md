@@ -1,5 +1,7 @@
 # Distilled small models and confidence routing
 
+[Acronym map](../docs/acronym-map.md) · Metrics, models and courier shorthand
+
 [Experiment design](../docs/adr/0008-distilled-student.md) · [Split audit](split-audit.md) · Section numbers refer to the [baseline benchmark](benchmark-results.md).
 
 **Question.** Can Sonnet's accuracy be moved into a small CPU model, by labelling unlabelled text with Sonnet and training on it? And how much LLM traffic does a confidence-based fallback need?

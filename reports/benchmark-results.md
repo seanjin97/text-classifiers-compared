@@ -1,5 +1,7 @@
 # Benchmark results: CPU classifiers, Sonnet 5.5 and GPT-6 Luna on Singlish parcel event reports
 
+[Acronym map](../docs/acronym-map.md) · Metrics, models and courier shorthand
+
 Status: first full run plus the [distillation experiment](distillation-results.md), 2026-12-16. All numbers below can be reproduced from files in this repository (`results/`). Decisions behind the setup are in `docs/adr/0004`–`0008`.
 
 ## 1. Question and short answer
@@ -88,7 +90,7 @@ None of the CIs include zero.
 
 Matched [Sonnet predictions](../results/predictions/sonnet55_zeroshot.jsonl) and [Luna predictions](../results/predictions/gpt6_luna_codex.jsonl) by message ID against the same frozen gold labels. Each “only” column counts messages where exactly one model got the complete event set right.
 
-| Source | Messages | Sonnet 5.5 | GPT-6 Luna | Sonnet lead (points) | Sonnet only | Luna only |
+| Source | Messages | Sonnet 5.5 | GPT-6 Luna | Sonnet lead (percentage points, pp) | Sonnet only | Luna only |
 |---|---:|---:|---:|---:|---:|---:|
 | Seeded templates | 1,000 | 99.60% | 89.70% | +9.90 | 102 | 3 |
 | Sonnet-written natural chat | 500 | 94.80% | 86.20% | +8.60 | 49 | 6 |

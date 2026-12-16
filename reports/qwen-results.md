@@ -1,5 +1,7 @@
 # Small Qwen classifier on CPU
 
+[Acronym map](../docs/acronym-map.md) · Metrics, models and courier shorthand
+
 **Question** — With 500 labelled messages, do frozen Qwen scores improve on character TF-IDF? The target is the set of event types in one message. Location spans and repeated instances of the same label are excluded for every system. See [the full extraction benchmark](benchmark-results.md) for those requirements.
 
 ## Results
