@@ -1,0 +1,23 @@
+[01:14:06] train=11009 dev=890 vocab 250112 -> 26552; params=71.3M
+[01:14:48] ep 1 step 50/2756 loss 21.0820 lr 1.86e-04 s/step 0.820 elapsed 46s
+[01:15:24] ep 1 step 100/2756 loss 17.3583 lr 3.69e-04 s/step 0.722 elapsed 82s
+[01:16:00] ep 1 step 150/2756 loss 13.8736 lr 4.98e-04 s/step 0.725 elapsed 118s
+[01:16:34] ep 1 step 200/2756 loss 11.3224 lr 4.88e-04 s/step 0.684 elapsed 152s
+[01:17:10] ep 1 step 250/2756 loss 9.4672 lr 4.78e-04 s/step 0.710 elapsed 188s
+[01:17:44] ep 1 step 300/2756 loss 8.0928 lr 4.69e-04 s/step 0.689 elapsed 222s
+[01:18:19] ep 1 step 350/2756 loss 7.0301 lr 4.59e-04 s/step 0.703 elapsed 257s
+[01:18:56] ep 1 step 400/2756 loss 6.2090 lr 4.50e-04 s/step 0.726 elapsed 294s
+[01:19:28] ep 1 step 450/2756 loss 5.5633 lr 4.40e-04 s/step 0.647 elapsed 326s
+[01:20:04] ep 1 step 500/2756 loss 5.0474 lr 4.31e-04 s/step 0.722 elapsed 362s
+[01:20:36] ep 1 step 550/2756 loss 4.6172 lr 4.21e-04 s/step 0.629 elapsed 393s
+[01:21:11] ep 1 step 600/2756 loss 4.2563 lr 4.12e-04 s/step 0.713 elapsed 429s
+[01:21:43] ep 1 step 650/2756 loss 3.9462 lr 4.02e-04 s/step 0.626 elapsed 460s
+[01:22:32] epoch 1 done: train loss 3.7335 dev exact 0.6517 dev invalid 0.0360 elapsed 510s
+[01:22:32] saved best (epoch 1) -> models/distil_mt5
+[01:22:39] ep 2 step 700/2756 loss 0.1792 lr 3.93e-04 s/step 0.607 elapsed 517s
+[01:23:18] ep 2 step 750/2756 loss 0.2020 lr 3.83e-04 s/step 0.778 elapsed 555s
+[01:23:56] ep 2 step 800/2756 loss 0.1995 lr 3.73e-04 s/step 0.775 elapsed 594s
+[01:24:35] ep 2 step 850/2756 loss 0.1900 lr 3.64e-04 s/step 0.770 elapsed 633s
+[01:25:14] ep 2 step 900/2756 loss 0.1809 lr 3.54e-04 s/step 0.789 elapsed 672s
+[01:25:53] ep 2 step 950/2756 loss 0.1763 lr 3.45e-04 s/step 0.770 elapsed 711s
+[01:26:51] ep 2 step 1000/2756 loss 0.1691 lr 3.35e-04 s/step 1.162 elapsed 769s

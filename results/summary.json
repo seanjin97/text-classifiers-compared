@@ -159,64 +159,125 @@
       }
     }
   },
-  "tfidf_crf_t05": {
-    "exact_match": 0.395,
+  "distil_tfidf": {
+    "exact_match": 0.593,
     "exact_ci": [
-      0.339,
-      0.454
+      0.541,
+      0.649
     ],
-    "strict_f1": 0.4564075630252101,
+    "strict_f1": 0.625471424427038,
     "strict_ci": [
-      0.405,
-      0.507
+      0.572,
+      0.676
     ],
-    "lenient_f1": 0.48792016806722693,
-    "label_only_f1": 0.6323529411764707,
-    "macro_f1_label_only": 0.6297394953794329,
-    "span_f1": 0.6036269430051813,
-    "false_event_rate": 0.47979139504563234,
+    "lenient_f1": 0.6492602262837249,
+    "label_only_f1": 0.7827096025529447,
+    "macro_f1_label_only": 0.7804088846810989,
+    "span_f1": 0.7239627434377647,
+    "false_event_rate": 0.2646675358539765,
+    "no_show_recall": 0.920704845814978,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.6,
+      "llm_natural": 0.626,
+      "programmatic": 0.573
+    },
+    "by_phenomenon": {
+      "acronym": 0.5683122847301951,
+      "chinese": 0.45147679324894513,
+      "chitchat": 0.8565400843881856,
+      "conditional_decoy": 0.5233644859813084,
+      "failed_delivery_decoy": 0.5504587155963303,
+      "habitual_decoy": 0.5277777777777778,
+      "malay_hokkien": 0.5274725274725275,
+      "mixed_realis": 0.4385026737967914,
+      "multi_event": 0.4271523178807947,
+      "negation_decoy": 0.65,
+      "no_location": 0.6219931271477663,
+      "plan_decoy": 0.6923076923076923,
+      "question_decoy": 0.564625850340136,
+      "relayed_report": 0.5642458100558659,
+      "repeated_label": 0.4084507042253521,
+      "request_decoy": 0.723404255319149,
+      "typo": 0.5213675213675214
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.24806201550387597,
+      "plan_decoy": 0.248,
+      "question_decoy": 0.4076923076923077,
+      "conditional_decoy": 0.47058823529411764,
+      "negation_decoy": 0.2542372881355932,
+      "failed_delivery_decoy": 0.4148936170212766,
+      "habitual_decoy": 0.3793103448275862,
+      "chitchat": 0.07731958762886598
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.813888888888889,
+      "DROPPED_OFF": 0.7767220902612827,
+      "NOT_PICKED_UP_NO_SHOW": 0.6720257234726689,
+      "MISSING_NOT_FOUND": 0.8032786885245902,
+      "RETURNED_CANCELLED": 0.8361290322580645
+    },
+    "speed": {}
+  },
+  "distil_tfidf_genlabels": {
+    "exact_match": 0.552,
+    "exact_ci": [
+      0.503,
+      0.604
+    ],
+    "strict_f1": 0.6008141112618725,
+    "strict_ci": [
+      0.552,
+      0.644
+    ],
+    "lenient_f1": 0.6219810040705563,
+    "label_only_f1": 0.7473541383989144,
+    "macro_f1_label_only": 0.7487981988320932,
+    "span_f1": 0.7263556116015132,
+    "false_event_rate": 0.3363754889178618,
     "no_show_recall": 0.9691629955947136,
     "invalid_rate": 0.0,
     "by_source": {
-      "llm_hard": 0.442,
-      "llm_natural": 0.454,
-      "programmatic": 0.342
+      "llm_hard": 0.566,
+      "llm_natural": 0.584,
+      "programmatic": 0.529
     },
     "by_phenomenon": {
-      "acronym": 0.37543053960964407,
-      "chinese": 0.29535864978902954,
-      "chitchat": 0.6497890295358649,
-      "conditional_decoy": 0.29906542056074764,
-      "failed_delivery_decoy": 0.14678899082568808,
-      "habitual_decoy": 0.20833333333333334,
-      "malay_hokkien": 0.30494505494505497,
-      "mixed_realis": 0.22994652406417113,
-      "multi_event": 0.19536423841059603,
-      "negation_decoy": 0.525,
-      "no_location": 0.4742268041237113,
-      "plan_decoy": 0.5244755244755245,
-      "question_decoy": 0.3401360544217687,
-      "relayed_report": 0.3743016759776536,
-      "repeated_label": 0.16901408450704225,
-      "request_decoy": 0.49645390070921985,
-      "typo": 0.37606837606837606
+      "acronym": 0.4971297359357061,
+      "chinese": 0.459915611814346,
+      "chitchat": 0.7805907172995781,
+      "conditional_decoy": 0.45794392523364486,
+      "failed_delivery_decoy": 0.42201834862385323,
+      "habitual_decoy": 0.4166666666666667,
+      "malay_hokkien": 0.4697802197802198,
+      "mixed_realis": 0.40106951871657753,
+      "multi_event": 0.4105960264900662,
+      "negation_decoy": 0.6625,
+      "no_location": 0.6288659793814433,
+      "plan_decoy": 0.6713286713286714,
+      "question_decoy": 0.42857142857142855,
+      "relayed_report": 0.5418994413407822,
+      "repeated_label": 0.38028169014084506,
+      "request_decoy": 0.6950354609929078,
+      "typo": 0.5384615384615384
     },
     "fer_by_decoy": {
-      "request_decoy": 0.4728682170542636,
-      "plan_decoy": 0.424,
-      "question_decoy": 0.6230769230769231,
-      "conditional_decoy": 0.6941176470588235,
-      "negation_decoy": 0.3728813559322034,
-      "failed_delivery_decoy": 0.851063829787234,
-      "habitual_decoy": 0.7586206896551724,
-      "chitchat": 0.25773195876288657
+      "request_decoy": 0.27906976744186046,
+      "plan_decoy": 0.288,
+      "question_decoy": 0.5230769230769231,
+      "conditional_decoy": 0.5411764705882353,
+      "negation_decoy": 0.2711864406779661,
+      "failed_delivery_decoy": 0.5638297872340425,
+      "habitual_decoy": 0.5172413793103449,
+      "chitchat": 0.13917525773195877
     },
     "per_label_label_only_f1": {
-      "PICKED_UP": 0.7265917602996254,
-      "DROPPED_OFF": 0.5199449793672626,
-      "NOT_PICKED_UP_NO_SHOW": 0.5789473684210525,
-      "MISSING_NOT_FOUND": 0.6558558558558558,
-      "RETURNED_CANCELLED": 0.6673575129533679
+      "PICKED_UP": 0.7802197802197802,
+      "DROPPED_OFF": 0.7836538461538461,
+      "NOT_PICKED_UP_NO_SHOW": 0.6349206349206349,
+      "MISSING_NOT_FOUND": 0.8081180811808117,
+      "RETURNED_CANCELLED": 0.7370786516853932
     },
     "speed": {}
   },
@@ -326,66 +387,5 @@
       "training_seconds": 0,
       "model_size_bytes": null
     }
-  },
-  "gpt6_luna_codex": {
-    "exact_match": 0.8955,
-    "exact_ci": [
-      0.871,
-      0.917
-    ],
-    "strict_f1": 0.8897908211052139,
-    "strict_ci": [
-      0.863,
-      0.913
-    ],
-    "lenient_f1": 0.915391820168592,
-    "label_only_f1": 0.973462379019669,
-    "macro_f1_label_only": 0.9704575372832955,
-    "span_f1": 0.9124389327320556,
-    "false_event_rate": 0.020860495436766623,
-    "no_show_recall": 0.8722466960352423,
-    "invalid_rate": 0.0,
-    "by_source": {
-      "llm_hard": 0.926,
-      "llm_natural": 0.862,
-      "programmatic": 0.897
-    },
-    "by_phenomenon": {
-      "acronym": 0.9001148105625718,
-      "chinese": 0.8481012658227848,
-      "chitchat": 0.9831223628691983,
-      "conditional_decoy": 0.9906542056074766,
-      "failed_delivery_decoy": 0.9541284403669725,
-      "habitual_decoy": 0.9166666666666666,
-      "malay_hokkien": 0.8626373626373627,
-      "mixed_realis": 0.8449197860962567,
-      "multi_event": 0.8112582781456954,
-      "negation_decoy": 0.95,
-      "no_location": 0.6254295532646048,
-      "plan_decoy": 0.986013986013986,
-      "question_decoy": 0.8775510204081632,
-      "relayed_report": 0.8715083798882681,
-      "repeated_label": 0.8450704225352113,
-      "request_decoy": 0.9716312056737588,
-      "typo": 0.8547008547008547
-    },
-    "fer_by_decoy": {
-      "request_decoy": 0.015503875968992248,
-      "plan_decoy": 0.008,
-      "question_decoy": 0.07692307692307693,
-      "conditional_decoy": 0.0,
-      "negation_decoy": 0.01694915254237288,
-      "failed_delivery_decoy": 0.0425531914893617,
-      "habitual_decoy": 0.034482758620689655,
-      "chitchat": 0.0
-    },
-    "per_label_label_only_f1": {
-      "PICKED_UP": 0.9934469200524246,
-      "DROPPED_OFF": 0.9828009828009829,
-      "NOT_PICKED_UP_NO_SHOW": 0.9317647058823529,
-      "MISSING_NOT_FOUND": 0.9848156182212581,
-      "RETURNED_CANCELLED": 0.9594594594594594
-    },
-    "speed": {}
   }
 }

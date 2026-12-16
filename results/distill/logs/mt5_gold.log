@@ -1,3 +1,12 @@
-[00:55:05] train=7500 dev=500 vocab 250112 -> 24447; params=69.1M
-[00:55:33] ep 1 step 50/1876 loss 19.8258 lr 2.74e-04 s/step 0.553 elapsed 54s
-[00:55:57] ep 1 step 100/1876 loss 14.5780 lr 4.98e-04 s/step 0.471 elapsed 78s
+[01:42:50] train=7500 dev=500 vocab 250112 -> 24447; params=69.1M
+[01:43:22] ep 1 step 50/1876 loss 19.2953 lr 2.74e-04 s/step 0.638 elapsed 36s
+[01:43:52] ep 1 step 100/1876 loss 12.5240 lr 4.98e-04 s/step 0.601 elapsed 66s
+[01:44:21] ep 1 step 150/1876 loss 8.8821 lr 4.84e-04 s/step 0.567 elapsed 95s
+[01:44:50] ep 1 step 200/1876 loss 6.8923 lr 4.70e-04 s/step 0.585 elapsed 124s
+[01:45:16] ep 1 step 250/1876 loss 5.6480 lr 4.56e-04 s/step 0.529 elapsed 150s
+[01:45:47] ep 1 step 300/1876 loss 4.8086 lr 4.42e-04 s/step 0.611 elapsed 181s
+[01:46:19] ep 1 step 350/1876 loss 4.1985 lr 4.28e-04 s/step 0.637 elapsed 213s
+[01:46:47] ep 1 step 400/1876 loss 3.7331 lr 4.14e-04 s/step 0.561 elapsed 241s
+[01:47:16] ep 1 step 450/1876 loss 3.3658 lr 4.00e-04 s/step 0.577 elapsed 270s
+[01:47:35] epoch 1 done: train loss 3.2480 dev exact 0.5880 dev invalid 0.0100 elapsed 289s
+[01:47:35] saved best (epoch 1) -> models/mt5_gold
