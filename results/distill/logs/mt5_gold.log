@@ -15,3 +15,23 @@
 [01:49:00] ep 2 step 600/1876 loss 0.3587 lr 3.58e-04 s/step 0.603 elapsed 374s
 [01:49:31] ep 2 step 650/1876 loss 0.3530 lr 3.44e-04 s/step 0.624 elapsed 405s
 [01:50:03] ep 2 step 700/1876 loss 0.3479 lr 3.30e-04 s/step 0.652 elapsed 438s
+[01:50:36] ep 2 step 750/1876 loss 0.3416 lr 3.16e-04 s/step 0.661 elapsed 471s
+[01:51:07] ep 2 step 800/1876 loss 0.3361 lr 3.02e-04 s/step 0.614 elapsed 501s
+[01:51:36] ep 2 step 850/1876 loss 0.3295 lr 2.88e-04 s/step 0.572 elapsed 530s
+[01:52:04] ep 2 step 900/1876 loss 0.3214 lr 2.74e-04 s/step 0.557 elapsed 558s
+[01:52:33] epoch 2 done: train loss 0.3158 dev exact 0.7140 dev invalid 0.0100 elapsed 588s
+[01:52:34] saved best (epoch 2) -> models/mt5_gold
+[01:52:40] ep 3 step 950/1876 loss 0.2356 lr 2.60e-04 s/step 0.584 elapsed 594s
+[01:53:11] ep 3 step 1000/1876 loss 0.2606 lr 2.46e-04 s/step 0.615 elapsed 625s
+[01:53:42] ep 3 step 1050/1876 loss 0.2539 lr 2.32e-04 s/step 0.627 elapsed 656s
+[01:54:12] ep 3 step 1100/1876 loss 0.2484 lr 2.18e-04 s/step 0.600 elapsed 686s
+[01:54:43] ep 3 step 1150/1876 loss 0.2437 lr 2.04e-04 s/step 0.615 elapsed 717s
+[01:55:12] ep 3 step 1200/1876 loss 0.2400 lr 1.90e-04 s/step 0.574 elapsed 746s
+[01:55:41] ep 3 step 1250/1876 loss 0.2392 lr 1.76e-04 s/step 0.591 elapsed 775s
+[01:56:11] ep 3 step 1300/1876 loss 0.2346 lr 1.62e-04 s/step 0.605 elapsed 806s
+[01:56:40] ep 3 step 1350/1876 loss 0.2341 lr 1.48e-04 s/step 0.565 elapsed 834s
+[01:57:08] ep 3 step 1400/1876 loss 0.2300 lr 1.33e-04 s/step 0.561 elapsed 862s
+[01:57:19] epoch 3 done: train loss 0.2296 dev exact 0.7520 dev invalid 0.0080 elapsed 873s
+[01:57:19] saved best (epoch 3) -> models/mt5_gold
+[01:57:44] ep 4 step 1450/1876 loss 0.1970 lr 1.19e-04 s/step 0.582 elapsed 899s
+[01:58:12] ep 4 step 1500/1876 loss 0.1985 lr 1.05e-04 s/step 0.550 elapsed 926s
