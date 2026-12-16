@@ -12,3 +12,6 @@
 [02:10:28] ep 1 step 550/2756 loss 3.6650 lr 4.21e-04 s/step 0.566 elapsed 349s
 [02:10:57] ep 1 step 600/2756 loss 3.3937 lr 4.12e-04 s/step 0.579 elapsed 378s
 [02:11:29] ep 1 step 650/2756 loss 3.1650 lr 4.02e-04 s/step 0.633 elapsed 410s
+[02:12:01] epoch 1 done: train loss 3.0064 dev exact 0.6326 dev invalid 0.0079 elapsed 443s
+[02:12:01] saved best (epoch 1) -> models/distil_mt5
+[02:12:07] ep 2 step 700/2756 loss 0.3039 lr 3.93e-04 s/step 0.574 elapsed 449s
