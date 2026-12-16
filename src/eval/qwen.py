@@ -8,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.multiclass import OneVsRestClassifier
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / "results/raw/qwen"
 LABELS = ["PICKED_UP", "DROPPED_OFF", "NOT_PICKED_UP_NO_SHOW",
           "MISSING_NOT_FOUND", "RETURNED_CANCELLED"]
 SPLITS = ["dev", "test_programmatic", "test_llm_natural", "test_llm_hard"]

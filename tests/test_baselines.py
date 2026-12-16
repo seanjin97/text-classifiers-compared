@@ -2,10 +2,10 @@ import json
 import unittest
 from unittest.mock import patch
 
-from compare import compare, outcome
-from guide_check import examples
-from nearest import Nearest, check, transfer
-from sonnet import blind, classify, resolve
+from src.eval.pairs import compare, outcome
+from src.bench.guide_check import examples
+from src.classical.nearest import Nearest, check, transfer
+from src.llm.sonnet import blind, classify, resolve
 
 
 class Checks(unittest.TestCase):
@@ -52,7 +52,7 @@ class Checks(unittest.TestCase):
         self.assertEqual((len(rows), sum(bool(r["events"]) for r in rows)), (33, 16))
 
     @patch("builtins.print")
-    @patch("sonnet.subprocess.run")
+    @patch("src.llm.sonnet.subprocess.run")
     def test_blind(self, call, mock_print):
         model = "claude-sonnet-5-5"
         call.return_value.stdout = json.dumps({"modelUsage": {model: {}}, "result": "[]"})

@@ -1,6 +1,6 @@
 # 0008 · Distilled small model: LLM-labelled transfer set, CPU students, confidence cascade
 
-**Accepted** (2026-12-16) · Runs the "distil, then route" path from [ADR 0002](0002-model-routing.md) · Results go in `reports/benchmark-results.md` §9
+**Accepted** (2026-12-16) · Runs the "distil, then route" path from [ADR 0002](0002-model-routing.md) · Results go in `reports/distillation-results.md`
 
 - **Context**: Sonnet 5.5 zero-shot gets 0.977 exact match and the best classical system 0.568 (`reports/benchmark-results.md`). The trained classical model fails mainly because it saw too few phrasings: 0.83 exact match on familiar template families, 0.32 on new ones. Distillation tests whether LLM labels on varied unlabelled text close that gap while keeping CPU cost and latency.
 

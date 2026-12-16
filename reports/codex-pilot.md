@@ -1,6 +1,6 @@
 # Codex pilot · 42 fixture messages
 
-Run `python comparators/replay.py` at the repository root. It refits the local model and scores both frozen agent outputs with the shared quote resolver. No LLM calls.
+Run `python -m src.bench.pilot` at the repository root. It refits the local model and scores both frozen agent outputs with the shared quote resolver. No LLM calls.
 
 | Method | Exact records per message | Label errors | Location-only errors | Agent elapsed |
 |---|---:|---:|---:|---:|
@@ -17,7 +17,7 @@ Run `python comparators/replay.py` at the repository root. It refits the local m
 
 - Use `python -m src.llm.make_batches --size 250 --out /tmp/blind data/test_programmatic.jsonl data/test_llm_natural.jsonl data/test_llm_hard.jsonl`.
 - Launch fresh `gpt-6-luna` agents at low effort, one per batch, with no inherited conversation. Use waves if necessary. Give each the prompt below, substituting its own paths. Preserve raw JSONL and elapsed time per batch.
-- Resolve in batch order with `python comparators/codex.py --gold data/test_programmatic.jsonl data/test_llm_natural.jsonl data/test_llm_hard.jsonl --raw /tmp/raw/batch_*.jsonl --out /tmp/luna.jsonl`. Check ID coverage before joining. Follow [state.md](../../state.md) for shared scoring.
+- Resolve in batch order with `python -m src.llm.codex --gold data/test_programmatic.jsonl data/test_llm_natural.jsonl data/test_llm_hard.jsonl --raw /tmp/raw/batch_*.jsonl --out /tmp/luna.jsonl`. Check ID coverage before joining. Follow [state.md](../state.md) for shared scoring.
 - Compare on the same test IDs. Record elapsed wall time across waves and separately measure five single-message probes. Report unknown cost if billing data is unavailable.
 
 > You are a blinded classifier. Read ONLY docs/labeling-guidelines.md and INPUT. Never access gold or other files. Directly classify every input yourself without a classifier script. Write OUTPUT as JSONL one per input, same order, {"id":"...","events":[{"label":"...","location_text":"verbatim location substring or null"}]}. Use JSON null when absent. Return [] for no events. Preserve repeats. Use date +%s.%N at start and end to report elapsed tool-inclusive seconds and count. No other edits.

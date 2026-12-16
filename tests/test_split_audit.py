@@ -1,6 +1,6 @@
 import unittest
 
-from comparators.distill.audit import overlaps, verify_inputs
+from src.eval.split_audit import overlaps, verify_inputs
 
 
 class SplitChecks(unittest.TestCase):

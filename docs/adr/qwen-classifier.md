@@ -1,6 +1,6 @@
 # Qwen CPU classification baseline
 
-**Accepted for evaluation** · [Results and replay](../../comparators/qwen/README.md)
+**Accepted for evaluation** · [Results and replay](../../reports/qwen-results.md)
 
 - **Decision** — Run Qwen2.5-0.5B-Instruct Q4_K_M locally. Score six single-token choices. Compare the best choice and a logistic multi-label layer with character LR on equal labelled data.
 - **Reason** — A small quantized model fits two CPU cores without hosted requests. Reading token scores removes JSON decoding overhead.

@@ -1,6 +1,6 @@
 # Small Qwen classifier on CPU
 
-**Question** — With 500 labelled messages, do frozen Qwen scores improve on character TF-IDF? The target is the set of event types in one message. Location spans and repeated instances of the same label are excluded for every system. See [the full extraction benchmark](../results.md) for those requirements.
+**Question** — With 500 labelled messages, do frozen Qwen scores improve on character TF-IDF? The target is the set of event types in one message. Location spans and repeated instances of the same label are excluded for every system. See [the full extraction benchmark](benchmark-results.md) for those requirements.
 
 ## Results
 
@@ -19,7 +19,7 @@
 - Of 2,000 synthetic messages, 1,233 contain events and 179 have multiple distinct labels. Always returning none scores 38.35%.
 - The logistic layer suppresses false alarms but gets only 1 of 179 multi-label sets right. Its overall gain over top choice is uncertain (paired 95% interval −3.25 to +11.18 points).
 - Warm CPU Qwen inference took 189 ms median and 385 ms p95 (4.73 messages/s). The logistic layer alone added 0.29 ms median. Character LR including vectorization took 0.58 ms median. Timing is specific to a two-CPU allocation on a Xeon Platinum 8573C. No hosted inference was billed. CPU dollar cost is unknown.
-- [Scores and intervals](metrics.json) · [Local timings](speed.json) · [Frozen scores](logits.ndjson) · [Benchmark snapshot](https://github.com/seanjin97/text-classifiers-compared/tree/7a0b85c)
+- [Scores and intervals](../results/metrics/qwen_labels.json) · [Local timings](../results/speed/qwen_labels.json) · [Frozen scores](../results/raw/qwen/logits.ndjson) · [Benchmark snapshot](https://github.com/seanjin97/text-classifiers-compared/tree/7a0b85c)
 
 ## Protocol
 
@@ -36,9 +36,9 @@
 Run from the repository root with Python 3.12, NumPy 2.3.5 and scikit-learn 1.8.0. Replaying scores needs no model download.
 
 ```sh
-python -m unittest comparators.qwen.test_evaluate
-OPENBLAS_NUM_THREADS=1 python comparators/qwen/evaluate.py
-OPENBLAS_NUM_THREADS=1 python comparators/qwen/speed.py
+python -m unittest tests.test_qwen
+OPENBLAS_NUM_THREADS=1 python -m src.eval.qwen
+OPENBLAS_NUM_THREADS=1 python -m src.bench.qwen
 ```
 
 To regenerate the frozen scores, install llama-cpp-python 0.3.38 with CPU support. The binding version matters because the script reads llama.cpp's current logits buffer directly.
@@ -46,7 +46,7 @@ To regenerate the frozen scores, install llama-cpp-python 0.3.38 with CPU suppor
 ```sh
 curl -fL https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf -o /tmp/qwen.gguf
 echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  /tmp/qwen.gguf' | sha256sum -c -
-python comparators/qwen/infer.py /tmp/qwen.gguf /tmp/new-logits.ndjson
+python -m src.llm.qwen /tmp/qwen.gguf /tmp/new-logits.ndjson
 ```
 
 Each row contains the message ID, six raw scores in ABCDEN order and elapsed milliseconds. Inference timing includes message tokenization and score retrieval. It excludes model load, fixed prompt setup, fitting and file I/O. Compare predictions across machines since timings and floating point scores vary.

@@ -4,7 +4,10 @@ python3 -m src.eval.summarize rules tfidf_crf sonnet55_zeroshot
 """
 import json, os, sys
 
-systems = sys.argv[1:] or ["rules", "tfidf_crf", "sonnet55_zeroshot"]
+systems = sys.argv[1:] or [
+    "rules", "tfidf_crf", "tfidf_crf_t05", "distil_tfidf", "distil_tfidf_genlabels",
+    "mt5_gold", "distil_mt5", "gpt6_luna_codex", "sonnet55_zeroshot", "nearest",
+]
 out = {}
 for s in systems:
     m = json.load(open(f"results/metrics/{s}.json"))

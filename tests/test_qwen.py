@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from comparators.qwen.evaluate import align, labels, metrics, paired
+from src.eval.qwen import align, labels, metrics, paired
 
 
 class EvaluationTests(unittest.TestCase):

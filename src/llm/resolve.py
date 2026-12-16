@@ -8,7 +8,7 @@ or a location quote that is not a substring of the text (ADR 0006).
 Quotes resolve left to right: each search starts at the previous resolved quote's start,
 so repeated places map to successive occurrences.
 
-python3 -m src.llm.resolve --gold data/test_*.jsonl --raw results/raw/sonnet55/*.jsonl --out results/predictions/sonnet55_zeroshot.jsonl
+python3 -m src.llm.resolve --gold data/test_*.jsonl --raw results/raw/sonnet55/outputs/*.jsonl --out results/predictions/sonnet55_zeroshot.jsonl
 """
 import argparse, json, sys
 

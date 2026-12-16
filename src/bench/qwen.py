@@ -7,7 +7,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 
-from evaluate import HERE, SPLITS, labels, read
+from src.eval.qwen import HERE, SPLITS, labels, read
 
 
 def measure(predict, values):

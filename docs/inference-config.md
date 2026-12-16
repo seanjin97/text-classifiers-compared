@@ -14,7 +14,7 @@ These settings cover the original 2,000-message extraction benchmark. Both runs 
 | Temperature, top-p, top-k, seed | Unrecorded | No explicit overrides recorded. Effective values unknown. |
 | Context | Prompt restricted the agent to the guide and its input file. Context inheritance unrecorded. | Fresh agents with `fork_turns: none` |
 | Successful work units | 8 × 250 messages, two waves of four | 21 × 50, 7 × 100, 1 × 250 messages, up to six agents at once |
-| Prompt | [Claude Code instructions](../src/llm/prompt.md) | [Codex template](../comparators/pilot/README.md#full-run-protocol), minor wording and timing variations |
+| Prompt | [Claude Code instructions](../src/llm/prompt.md) | [Codex template](../reports/codex-pilot.md#full-run-protocol), minor wording and timing variations |
 | Invalid predictions | 1 of 2,000 | 0 of 2,000 |
 | Exact event and location match | [1,953/2,000 (97.65%)](../results/metrics/sonnet55_zeroshot.json) | [1,791/2,000 (89.55%)](../results/metrics/gpt6_luna_codex.json) |
 
@@ -33,6 +33,6 @@ These settings cover the original 2,000-message extraction benchmark. Both runs 
 | Hard contrasts | 500 | 2 × 250 | 1 × 250 + 5 × 50 |
 
 - Counts describe messages assigned to agents. One agent may make several model calls. Sonnet's [timing records](../results/raw/sonnet55/timing/) and [speed summary](../results/speed/sonnet55_zeroshot.json) show actual concurrency. The eight-way plan in ADR 0006 differed from execution.
-- Luna job counts come from the original Codex launch history. The [run notes](../comparators/results.md#replay) record smaller retries after empty jobs. Frozen outputs combine successful jobs per slice. The 42-message pilot and five timing probes per model are excluded from accuracy.
+- Luna job counts come from the original Codex launch history. The [run notes](../docs/replay.md#local-training-and-replay) record smaller retries after empty jobs. Frozen outputs combine successful jobs per slice. The 42-message pilot and five timing probes per model are excluded from accuracy.
 - The 8.10-point gap compares two complete runs. Different prompts, agent environments and batching limit attribution to model capability or effort. Half the test messages were Sonnet-written. Agent wall time includes tool use and cannot establish direct API latency.
-- [Replay instructions](../comparators/results.md#replay) reproduce scores from frozen predictions. Exact regeneration would require the original model snapshots, agent versions, effective settings and per-call traces.
+- [Replay instructions](../docs/replay.md#local-training-and-replay) reproduce scores from frozen predictions. Exact regeneration would require the original model snapshots, agent versions, effective settings and per-call traces.

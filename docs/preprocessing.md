@@ -9,11 +9,11 @@ Verified against [the implementation snapshot](https://github.com/seanjin97/text
 | System | Training and inference behaviour |
 |---|---|
 | [Sonnet and Luna](inference-config.md) | Blinded ID and original text. Native tokenisation inside each agent. The resolver looks up verbatim quotes in the original text. No task-specific training. |
-| [Qwen](../comparators/qwen/infer.py) | The GGUF model tokenises the original message separately from the fixed prompt. The optional logistic layer learns from answer scores. This benchmark measures label sets only. |
+| [Qwen](../src/llm/qwen.py) | The GGUF model tokenises the original message separately from the fixed prompt. The optional logistic layer learns from answer scores. This benchmark measures label sets only. |
 | [Rules](../src/classical/rules.py) | Clause splitting, case-insensitive Latin patterns, known abbreviations and typo variants, event cues and location patterns. No model fitting. |
 | [TF-IDF + logistic regression](../src/classical/tfidf_crf.py) | Lowercased word unigrams and bigrams, plus character 3–5 grams within word boundaries. Same feature extraction at training and inference. The [distilled variant](adr/0008-distilled-student.md) also aligns teacher events to training clauses. |
 | [CRF location tagger](../src/classical/text.py) | A separate regex tokeniser keeps offsets, recognises units such as `#02-13`, and splits common Chinese characters individually. Features include case, shape, affixes, neighbours and address cues. |
-| [Nearest neighbour](../comparators/nearest.py) | Whole-message TF-IDF with lowercased character 2–5 grams. Literal context around a matched training address guides span transfer. |
+| [Nearest neighbour](../src/classical/nearest.py) | Whole-message TF-IDF with lowercased character 2–5 grams. Literal context around a matched training address guides span transfer. |
 | [mT5 students](../src/distill/mt5_student.py) | Native SentencePiece tokenisation and a reduced vocabulary built using train and development text and targets. Unretained pieces fall back to character spelling. Training also spells out 15% of eligible pieces, consistently in source and target. Inference omits this random augmentation. |
 
 [Transfer-set deduplication](../src/distill/build_transfer.py) lowercases text, collapses whitespace and masks digits to detect overlap. Those comparison keys are separate from model inputs.
@@ -48,6 +48,6 @@ Start with the clause classifier and CRF. Hold the training rows, labels, model 
 | G | F | Add address-aware boundaries and digit masking in classifier features only. Keep CRF text intact. |
 
 - **Development** — Learn any dictionaries from training only. Tune thresholds on dev under the same policy. Test pairs such as `DO done` vs `DO done?`, `not yet PO` vs `PO liao`, repeated locations, unit numbers and mixed scripts. Remove one change at a time from the best combination to check interactions.
-- **Held-out evaluation** — Freeze the selected pipeline. Compare it with A on matching IDs. Report whole-message exact match, label macro-F1, strict event F1, span F1, false events, invalid outputs and paired 95% intervals. Break down by source, unseen templates and noise type. Follow the [split audit](../comparators/distill/README.md) for sensitivity checks.
+- **Held-out evaluation** — Freeze the selected pipeline. Compare it with A on matching IDs. Report whole-message exact match, label macro-F1, strict event F1, span F1, false events, invalid outputs and paired 95% intervals. Break down by source, unseen templates and noise type. Follow the [split audit](../reports/split-audit.md) for sensitivity checks.
 - **Cost** — Include preprocessing in batch-one p50/p95 latency. Track throughput, token counts and billed cost where available.
 - **Decision** — Keep the simplest change that improves exact match without unacceptable regressions in false events, span fidelity or latency. Agree tolerances before test scoring. Validate on independently labelled driver messages before deployment.

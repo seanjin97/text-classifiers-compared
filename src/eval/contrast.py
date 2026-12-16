@@ -5,8 +5,8 @@ from collections import defaultdict
 
 import numpy as np
 
-from common import read
-from compare import outcome
+from src.eval.records import read
+from src.eval.pairs import outcome
 
 
 def contrast(rows, a, b):

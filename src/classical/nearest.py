@@ -7,7 +7,7 @@ from time import perf_counter, process_time
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from common import key, read, write
+from src.eval.records import key, read, write
 
 
 def transfer(row, text):

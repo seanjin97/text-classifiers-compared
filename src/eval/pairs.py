@@ -3,7 +3,7 @@ import argparse
 import json
 from collections import Counter, defaultdict
 
-from common import key, read
+from src.eval.records import key, read
 
 
 def outcome(row, pred):

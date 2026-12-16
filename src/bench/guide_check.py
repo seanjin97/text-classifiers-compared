@@ -4,10 +4,10 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from common import LABELS, read
-from compare import outcome
-from nearest import run
-from sonnet import GUIDE
+from src.eval.records import LABELS, read
+from src.eval.pairs import outcome
+from src.classical.nearest import run
+from src.llm.sonnet import GUIDE
 
 # Locations for the guide's five label rows, in table order within each row.
 QUOTES = {
@@ -42,7 +42,7 @@ def examples():
 
 if __name__ == "__main__":
     from collections import Counter
-    from nearest import Nearest
+    from src.classical.nearest import Nearest
 
     rows = examples()
     counts = Counter()

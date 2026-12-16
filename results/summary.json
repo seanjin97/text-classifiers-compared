@@ -711,5 +711,77 @@
       "training_seconds": 0,
       "model_size_bytes": null
     }
+  },
+  "nearest": {
+    "exact_match": 0.2305,
+    "exact_ci": [
+      0.188,
+      0.277
+    ],
+    "strict_f1": 0.11051468266498263,
+    "strict_ci": [
+      0.09,
+      0.13
+    ],
+    "lenient_f1": 0.11114619513735396,
+    "label_only_f1": 0.45595200505209976,
+    "macro_f1_label_only": 0.46214888507825924,
+    "span_f1": 0.004587155963302752,
+    "false_event_rate": 0.5541069100391134,
+    "no_show_recall": 0.5550660792951542,
+    "invalid_rate": 0.0,
+    "by_source": {
+      "llm_hard": 0.202,
+      "llm_natural": 0.322,
+      "programmatic": 0.199
+    },
+    "by_phenomenon": {
+      "acronym": 0.20780711825487944,
+      "chinese": 0.10126582278481013,
+      "chitchat": 0.5316455696202531,
+      "conditional_decoy": 0.2616822429906542,
+      "failed_delivery_decoy": 0.1834862385321101,
+      "habitual_decoy": 0.2916666666666667,
+      "malay_hokkien": 0.22527472527472528,
+      "mixed_realis": 0.10160427807486631,
+      "multi_event": 0.009933774834437087,
+      "negation_decoy": 0.35,
+      "no_location": 0.4020618556701031,
+      "plan_decoy": 0.44755244755244755,
+      "question_decoy": 0.2789115646258503,
+      "relayed_report": 0.12290502793296089,
+      "repeated_label": 0.0,
+      "request_decoy": 0.46808510638297873,
+      "typo": 0.08547008547008547
+    },
+    "fer_by_decoy": {
+      "request_decoy": 0.49612403100775193,
+      "plan_decoy": 0.496,
+      "question_decoy": 0.7,
+      "conditional_decoy": 0.6941176470588235,
+      "negation_decoy": 0.5423728813559322,
+      "failed_delivery_decoy": 0.7872340425531915,
+      "habitual_decoy": 0.7241379310344828,
+      "chitchat": 0.36082474226804123
+    },
+    "per_label_label_only_f1": {
+      "PICKED_UP": 0.4143646408839779,
+      "DROPPED_OFF": 0.4104575163398694,
+      "NOT_PICKED_UP_NO_SHOW": 0.5121951219512195,
+      "MISSING_NOT_FOUND": 0.4847161572052402,
+      "RETURNED_CANCELLED": 0.489010989010989
+    },
+    "speed": {
+      "n": 2000,
+      "fit_s": 0.4673702569998568,
+      "serialized_bytes": 13868633,
+      "p50_p95_p99_ms": [
+        0.7040710042929277,
+        1.0306049520295346,
+        1.224921430766699
+      ],
+      "cpu_s_per_1k": 0.7256682330000002,
+      "batch64_msg_s": 2529.6759287038103
+    }
   }
 }

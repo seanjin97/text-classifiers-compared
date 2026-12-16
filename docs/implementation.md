@@ -2,11 +2,11 @@
 
 **Start with one structured extractor and a small human-scored test set.** With labelled data, add a CPU baseline immediately. Spend the first iteration finding where the system confuses requests with reports or swaps locations.
 
-The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20review.md) supports testing these options. In the [2,000-message synthetic comparison](../comparators/results.md), GPT-6 Luna reached 89.55% exact match and the separate Sonnet run reached 97.65%. Rules led the CPU models (56.75%). Prioritise location extraction and validate on independent driver messages. Some published figures still need verification.
+The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20review.md) supports testing these options. In the [2,000-message synthetic comparison](../reports/benchmark-results.md), GPT-6 Luna reached 89.55% exact match and the separate Sonnet run reached 97.65%. Rules led the CPU models (56.75%). Prioritise location extraction and validate on independent driver messages. Some published figures still need verification.
 
 ## Day one
 
-- **CPU reference** — Start with rules for known acronyms and request cues. On [label sets alone](../comparators/qwen/README.md), rules reached 78.85% exact match and frozen Qwen2.5-0.5B with a logistic layer reached 46.10%. Keep span extraction in the separate end-to-end score.
+- **CPU reference** — Start with rules for known acronyms and request cues. On [label sets alone](../reports/qwen-results.md), rules reached 78.85% exact match and frozen Qwen2.5-0.5B with a logistic layer reached 46.10%. Keep span extraction in the separate end-to-end score.
 
 - **Python + uv** — Pin dependencies. Use JSONL for examples and predictions. Record message ID, split, source family and schema version.
 - **Pydantic + pytest** — Validate the [event contract and examples](adr/0001-output-contract.md). Preserve original text for spans. Test cleaning on a separate copy using the [preprocessing and tokenisation plan](preprocessing.md).
@@ -26,7 +26,7 @@ The [literature review](../reports/Singlish%20parcel%20chat%20classifier%20revie
 ## Distillation checkpoint
 
 - [ADR 0008](adr/0008-distilled-student.md) tests whether varied Sonnet-labelled examples improve the student. Compare gold-only and augmented students on shared gold. Report teacher agreement separately.
-- [Split audit](../comparators/distill/README.md) — Keep all 2,000 test rows for comparability and check the 1,992 without flagged training matches. Set the 20% routing target on transfer dev only. Freeze the cutoff and report actual held-out escalation.
+- [Split audit](../reports/split-audit.md) — Keep all 2,000 test rows for comparability and check the 1,992 without flagged training matches. Set the 20% routing target on transfer dev only. Freeze the cutoff and report actual held-out escalation.
 - Compare student-only, routed and teacher-only exact match, strict F1, false events and paired intervals by source. Include student cost on every message plus fallback cost on escalations. Measure end-to-end tail latency before promotion.
 
 ## Target architecture to test
