@@ -1,0 +1,99 @@
+{
+  "system": "mt5_gold",
+  "n_test": 2000,
+  "n_student_invalid_test": 18,
+  "curve": [
+    {
+      "route_rate_target": 0.0,
+      "route_rate": 0.009,
+      "sonnet_call_share": 0.009,
+      "exact_match": 0.6545,
+      "strict_f1": 0.6645066273932252,
+      "false_event_rate": 0.23728813559322035,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.05,
+      "route_rate": 0.05,
+      "sonnet_call_share": 0.05,
+      "exact_match": 0.671,
+      "strict_f1": 0.6793113510358915,
+      "false_event_rate": 0.23728813559322035,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.1,
+      "route_rate": 0.1,
+      "sonnet_call_share": 0.1,
+      "exact_match": 0.7015,
+      "strict_f1": 0.7097717963721474,
+      "false_event_rate": 0.2138200782268579,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.15,
+      "route_rate": 0.15,
+      "sonnet_call_share": 0.15,
+      "exact_match": 0.733,
+      "strict_f1": 0.7405007363770251,
+      "false_event_rate": 0.19426336375488917,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.2,
+      "route_rate": 0.2,
+      "sonnet_call_share": 0.2,
+      "exact_match": 0.763,
+      "strict_f1": 0.7716488730723606,
+      "false_event_rate": 0.17861799217731422,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.3,
+      "route_rate": 0.3,
+      "sonnet_call_share": 0.3,
+      "exact_match": 0.816,
+      "strict_f1": 0.823106854235259,
+      "false_event_rate": 0.14471968709256844,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.4,
+      "route_rate": 0.4,
+      "sonnet_call_share": 0.4,
+      "exact_match": 0.8595,
+      "strict_f1": 0.8684608406410644,
+      "false_event_rate": 0.10821382007822686,
+      "invalid_rate": 0.0
+    },
+    {
+      "route_rate_target": 0.5,
+      "route_rate": 0.5,
+      "sonnet_call_share": 0.5,
+      "exact_match": 0.882,
+      "strict_f1": 0.8896321070234113,
+      "false_event_rate": 0.0938722294654498,
+      "invalid_rate": 0.0005
+    },
+    {
+      "route_rate_target": 1.0,
+      "route_rate": 1.0,
+      "sonnet_call_share": 1.0,
+      "exact_match": 0.9765,
+      "strict_f1": 0.9729561703450419,
+      "false_event_rate": 0.002607561929595828,
+      "invalid_rate": 0.0005
+    }
+  ],
+  "operating_point": {
+    "dev_target_route_rate": 0.2,
+    "dev_confidence_cutoff": -0.07237251847982407,
+    "dev_cutoff_raw": "-0.07237251847982407",
+    "dev_realised_route_rate": 0.2,
+    "test_realised_route_rate": 0.1635,
+    "exact_match": 0.741,
+    "strict_f1": 0.7471230451460608,
+    "false_event_rate": 0.1877444589308996,
+    "invalid_rate": 0.0
+  }
+}

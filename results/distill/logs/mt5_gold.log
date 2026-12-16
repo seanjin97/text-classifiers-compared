@@ -1,4 +1,6 @@
 [01:42:50] train=7500 dev=500 vocab 250112 -> 24447; params=69.1M
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run_loss += float(loss); nb += 1; step += 1
 [01:43:22] ep 1 step 50/1876 loss 19.2953 lr 2.74e-04 s/step 0.638 elapsed 36s
 [01:43:52] ep 1 step 100/1876 loss 12.5240 lr 4.98e-04 s/step 0.601 elapsed 66s
 [01:44:21] ep 1 step 150/1876 loss 8.8821 lr 4.84e-04 s/step 0.567 elapsed 95s
@@ -9,6 +11,7 @@
 [01:46:47] ep 1 step 400/1876 loss 3.7331 lr 4.14e-04 s/step 0.561 elapsed 241s
 [01:47:16] ep 1 step 450/1876 loss 3.3658 lr 4.00e-04 s/step 0.577 elapsed 270s
 [01:47:35] epoch 1 done: train loss 3.2480 dev exact 0.5880 dev invalid 0.0100 elapsed 289s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.88it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.87it/s]
 [01:47:35] saved best (epoch 1) -> models/mt5_gold
 [01:48:01] ep 2 step 500/1876 loss 0.3977 lr 3.86e-04 s/step 0.784 elapsed 315s
 [01:48:29] ep 2 step 550/1876 loss 0.3689 lr 3.72e-04 s/step 0.566 elapsed 344s
@@ -20,6 +23,7 @@
 [01:51:36] ep 2 step 850/1876 loss 0.3295 lr 2.88e-04 s/step 0.572 elapsed 530s
 [01:52:04] ep 2 step 900/1876 loss 0.3214 lr 2.74e-04 s/step 0.557 elapsed 558s
 [01:52:33] epoch 2 done: train loss 0.3158 dev exact 0.7140 dev invalid 0.0100 elapsed 588s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.34it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.34it/s]
 [01:52:34] saved best (epoch 2) -> models/mt5_gold
 [01:52:40] ep 3 step 950/1876 loss 0.2356 lr 2.60e-04 s/step 0.584 elapsed 594s
 [01:53:11] ep 3 step 1000/1876 loss 0.2606 lr 2.46e-04 s/step 0.615 elapsed 625s
@@ -32,6 +36,7 @@
 [01:56:40] ep 3 step 1350/1876 loss 0.2341 lr 1.48e-04 s/step 0.565 elapsed 834s
 [01:57:08] ep 3 step 1400/1876 loss 0.2300 lr 1.33e-04 s/step 0.561 elapsed 862s
 [01:57:19] epoch 3 done: train loss 0.2296 dev exact 0.7520 dev invalid 0.0080 elapsed 873s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.63it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.63it/s]
 [01:57:19] saved best (epoch 3) -> models/mt5_gold
 [01:57:44] ep 4 step 1450/1876 loss 0.1970 lr 1.19e-04 s/step 0.582 elapsed 899s
 [01:58:12] ep 4 step 1500/1876 loss 0.1985 lr 1.05e-04 s/step 0.550 elapsed 926s
@@ -42,3 +47,7 @@
 [02:00:44] ep 4 step 1750/1876 loss 0.1935 lr 3.53e-05 s/step 0.583 elapsed 1078s
 [02:01:12] ep 4 step 1800/1876 loss 0.1934 lr 2.13e-05 s/step 0.570 elapsed 1106s
 [02:01:42] ep 4 step 1850/1876 loss 0.1935 lr 7.29e-06 s/step 0.604 elapsed 1137s
+[02:02:03] epoch 4 done: train loss 0.1935 dev exact 0.7540 dev invalid 0.0060 elapsed 1158s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.31it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.30it/s]
+[02:02:04] saved best (epoch 4) -> models/mt5_gold
+[02:02:04] done in 1158s: {"training_seconds": 1158.1116996900005, "epochs_run": 4, "best_epoch": 4, "best_dev_exact": 0.754, "steps": 1876, "mean_s_per_step": 0.5995862120234485, "vocab_kept": 24447, "n_train": 7500, "n_dev": 500, "time_cap_hit": false}

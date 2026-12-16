@@ -1,0 +1,21 @@
+{
+  "system": "mt5_gold",
+  "n_messages": 2000,
+  "n_latency_messages": 200,
+  "warmup_calls": 50,
+  "latency_batch1_ms": {
+    "p50": 92.16338300029747,
+    "p95": 277.69735034971734,
+    "p99": 368.1852939406324,
+    "mean": 115.41982488500707
+  },
+  "throughput_batched_msgs_per_s": 48.26685979064867,
+  "batched_wall_seconds": 41.43629829400015,
+  "cpu_seconds_per_1k_messages": 82.34069470400001,
+  "training_seconds": 1158.1116996900005,
+  "model_size_bytes": 292920862,
+  "cpu": {
+    "nproc": 4,
+    "model_name": "Intel(R) Xeon(R) Processor"
+  }
+}

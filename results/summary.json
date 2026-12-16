@@ -220,66 +220,86 @@
     },
     "speed": {}
   },
-  "distil_tfidf_genlabels": {
-    "exact_match": 0.552,
+  "mt5_gold": {
+    "exact_match": 0.6455,
     "exact_ci": [
-      0.503,
-      0.604
+      0.582,
+      0.707
     ],
-    "strict_f1": 0.6008141112618725,
+    "strict_f1": 0.6538004750593823,
     "strict_ci": [
-      0.552,
-      0.644
+      0.591,
+      0.715
     ],
-    "lenient_f1": 0.6219810040705563,
-    "label_only_f1": 0.7473541383989144,
-    "macro_f1_label_only": 0.7487981988320932,
-    "span_f1": 0.7263556116015132,
-    "false_event_rate": 0.3363754889178618,
-    "no_show_recall": 0.9691629955947136,
-    "invalid_rate": 0.0,
+    "lenient_f1": 0.6858669833729216,
+    "label_only_f1": 0.7482185273159144,
+    "macro_f1_label_only": 0.745189880797101,
+    "span_f1": 0.7864406779661016,
+    "false_event_rate": 0.24119947848761408,
+    "no_show_recall": 0.7841409691629956,
+    "invalid_rate": 0.009,
     "by_source": {
-      "llm_hard": 0.566,
-      "llm_natural": 0.584,
-      "programmatic": 0.529
+      "llm_hard": 0.638,
+      "llm_natural": 0.686,
+      "programmatic": 0.629
     },
     "by_phenomenon": {
-      "acronym": 0.4971297359357061,
-      "chinese": 0.459915611814346,
-      "chitchat": 0.7805907172995781,
-      "conditional_decoy": 0.45794392523364486,
-      "failed_delivery_decoy": 0.42201834862385323,
-      "habitual_decoy": 0.4166666666666667,
-      "malay_hokkien": 0.4697802197802198,
+      "acronym": 0.618828932261768,
+      "chinese": 0.6160337552742616,
+      "chitchat": 0.8354430379746836,
+      "conditional_decoy": 0.8130841121495327,
+      "failed_delivery_decoy": 0.3577981651376147,
+      "habitual_decoy": 0.5138888888888888,
+      "malay_hokkien": 0.5686813186813187,
       "mixed_realis": 0.40106951871657753,
-      "multi_event": 0.4105960264900662,
-      "negation_decoy": 0.6625,
-      "no_location": 0.6288659793814433,
-      "plan_decoy": 0.6713286713286714,
-      "question_decoy": 0.42857142857142855,
-      "relayed_report": 0.5418994413407822,
-      "repeated_label": 0.38028169014084506,
-      "request_decoy": 0.6950354609929078,
-      "typo": 0.5384615384615384
+      "multi_event": 0.41721854304635764,
+      "negation_decoy": 0.7125,
+      "no_location": 0.5910652920962199,
+      "plan_decoy": 0.6993006993006993,
+      "question_decoy": 0.7687074829931972,
+      "relayed_report": 0.6480446927374302,
+      "repeated_label": 0.4225352112676056,
+      "request_decoy": 0.7446808510638298,
+      "typo": 0.6239316239316239
     },
     "fer_by_decoy": {
-      "request_decoy": 0.27906976744186046,
-      "plan_decoy": 0.288,
-      "question_decoy": 0.5230769230769231,
-      "conditional_decoy": 0.5411764705882353,
-      "negation_decoy": 0.2711864406779661,
-      "failed_delivery_decoy": 0.5638297872340425,
-      "habitual_decoy": 0.5172413793103449,
-      "chitchat": 0.13917525773195877
+      "request_decoy": 0.21705426356589147,
+      "plan_decoy": 0.264,
+      "question_decoy": 0.17692307692307693,
+      "conditional_decoy": 0.12941176470588237,
+      "negation_decoy": 0.22033898305084745,
+      "failed_delivery_decoy": 0.6170212765957447,
+      "habitual_decoy": 0.5,
+      "chitchat": 0.07216494845360824
     },
     "per_label_label_only_f1": {
-      "PICKED_UP": 0.7802197802197802,
-      "DROPPED_OFF": 0.7836538461538461,
-      "NOT_PICKED_UP_NO_SHOW": 0.6349206349206349,
-      "MISSING_NOT_FOUND": 0.8081180811808117,
-      "RETURNED_CANCELLED": 0.7370786516853932
+      "PICKED_UP": 0.7737617135207497,
+      "DROPPED_OFF": 0.7370892018779344,
+      "NOT_PICKED_UP_NO_SHOW": 0.6755218216318786,
+      "MISSING_NOT_FOUND": 0.7620967741935484,
+      "RETURNED_CANCELLED": 0.7774798927613942
     },
-    "speed": {}
+    "speed": {
+      "system": "mt5_gold",
+      "n_messages": 2000,
+      "n_latency_messages": 200,
+      "warmup_calls": 50,
+      "latency_batch1_ms": {
+        "p50": 92.16338300029747,
+        "p95": 277.69735034971734,
+        "p99": 368.1852939406324,
+        "mean": 115.41982488500707
+      },
+      "throughput_batched_msgs_per_s": 48.26685979064867,
+      "batched_wall_seconds": 41.43629829400015,
+      "cpu_seconds_per_1k_messages": 82.34069470400001,
+      "training_seconds": 1158.1116996900005,
+      "model_size_bytes": 292920862,
+      "cpu": {
+        "nproc": 4,
+        "model_name": "Intel(R) Xeon(R) Processor"
+      }
+    }
   },
   "sonnet55_zeroshot": {
     "exact_match": 0.9765,
