@@ -22,4 +22,5 @@ Research comparing traditional text-analysis tools, fine-tuned small transformer
 1. Literature review (done)
 2. Custom synthetic benchmark specified (ADRs 0004–0007) and generated: 10,000 messages (done)
 3. Classical baselines and Sonnet 5.5 run and analysed (done; see `reports/benchmark-results.md`)
-4. Next: a distilled small model trained on LLM labels (ADR 0002), real-data validation
+4. Distilled small model and Sonnet fallback (done; `reports/benchmark-results.md` §9): `distil_mt5` 0.751 on CPU, 0.847 with 17% sent to Sonnet
+5. Next: validation on real data, and direct-API LLM runs with logged inference settings
