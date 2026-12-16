@@ -27,6 +27,8 @@
 
 ## Independent Sonnet comparison
 
+[Inference settings and evidence](../docs/inference-config.md) · Sonnet effort was unrecorded. Luna used low effort.
+
 - [Sonnet 5.5](../reports/benchmark-results.md) matched 1,953/2,000 messages (97.65%). It won 171 cases and Luna won 9. The paired advantage was 8.10 points (95% interval 5.91–10.26).
 - On 302 multi-event messages, Sonnet got 288 right and Luna got 245. Test repeated events and location attachment first.
 - Sonnet reached 99.6% on programmatic, 94.8% on natural and 96.6% on hard inputs. The latter two sets share its model family. Different agent instructions, batch sizes and tool access also limit attribution.
