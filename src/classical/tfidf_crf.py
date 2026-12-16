@@ -196,12 +196,24 @@ class Predictor:
         return [os.path.join(self.model_dir, n) for n in ("clf.joblib", "thresholds.json", "crf.crfsuite")]
 
     def predict_batch(self, texts):
+        return self.predict_batch_conf(texts)[0]
+
+    def predict_batch_conf(self, texts):
+        """-> (events per message, confidence per message).
+        confidence = min over the message's clauses of |p_max - th_max|, where p_max is the clause's highest
+        label probability and th_max that label's tuned threshold (small = a clause close to the decision
+        boundary = unsure).  Messages with no clauses get 1.0.  Default outputs are unchanged."""
         clauses = [(k, s, e) for k, t in enumerate(texts) for s, e in split_clauses(t)]
         out = [[] for _ in texts]
+        conf = [1.0] * len(texts)
         if not clauses:
-            return out
+            return out, conf
         proba = self.clf.predict_proba([texts[k][s:e] for k, s, e in clauses])
         hit = proba >= self.th
+        jmax = proba.argmax(axis=1)
+        margin = np.abs(proba[np.arange(len(clauses)), jmax] - self.th[jmax])
+        for (k, _, _), m in zip(clauses, margin):
+            conf[k] = min(conf[k], float(m))
         todo = [i for i in range(len(clauses)) if hit[i].any()]
         feats, toks_all = [], []
         for i in todo:
@@ -216,7 +228,7 @@ class Predictor:
             order = sorted(np.flatnonzero(hit[i]), key=lambda j: -proba[i, j])
             for j in sorted(order):
                 out[k].append({"label": LABELS[j], "location": loc})
-        return out
+        return out, conf
 
     def predict(self, text):
         return self.predict_batch([text])[0]
@@ -233,13 +245,22 @@ def main(argv=None):
     p.add_argument("--test", nargs="+", required=True)
     p.add_argument("--model-dir", default="models/tfidf_crf")
     p.add_argument("--out", required=True)
+    p.add_argument("--with-confidence", action="store_true",
+                   help="add a `confidence` field (min clause margin |p_max - threshold|) to each prediction line")
     a = ap.parse_args(argv)
     if a.cmd == "train":
         train(a.train, a.dev, a.model_dir)
     else:
         rows = read_many(a.test)
         pr = Predictor(a.model_dir)
-        write_predictions(a.out, [r["id"] for r in rows], pr.predict_batch([r["text"] for r in rows]))
+        if a.with_confidence:
+            evs, conf = pr.predict_batch_conf([r["text"] for r in rows])
+            os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+            with open(a.out, "w", encoding="utf-8") as f:
+                for r, e, c in zip(rows, evs, conf):
+                    f.write(json.dumps({"id": r["id"], "events": e, "valid": True, "confidence": c}, ensure_ascii=False) + "\n")
+        else:
+            write_predictions(a.out, [r["id"] for r in rows], pr.predict_batch([r["text"] for r in rows]))
         print(f"tfidf_crf: wrote {len(rows)} predictions -> {a.out}")
 
 
